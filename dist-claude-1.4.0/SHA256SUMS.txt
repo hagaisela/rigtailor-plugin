@@ -1,0 +1,6 @@
+15b7d16f34c085cfb59b7dde02a2837f298bb6bdc2812b24807cc489e74bf9eb  rigtailor-plugin-1.4.0-claude.zip
+08c976d30f3e9107e2317b3b01ecde9307823f497593e0a5a18a83923678bd15  rigtailor/.claude-plugin/plugin.json
+972313d7087db9721809b6b6bdff2f1d50f542f7190ab6c3a4c24b376fdfe84b  rigtailor/.mcp.json
+42c66900322e8906839504280d3f0c2711d186a1f9f68a1560fabaacd668facf  rigtailor/README.md
+952adc98e880b7d14cea329658c77698e65480864f02d76f6e242ecccd4db676  rigtailor/assets/icon-512.png
+a32b94263056ef4336285d22ba36703b232d14c9c479f6cc8f8e83e62fdd3bea  rigtailor/skills/tone-brief/SKILL.md

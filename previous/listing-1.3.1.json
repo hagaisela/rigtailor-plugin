@@ -1,0 +1,115 @@
+{
+  "name": "rigtailor",
+  "version": "1.3.1",
+  "description": "Turn a guitar tone request into a RigTailor Tone Brief and a link that opens it in the RigTailor app on a phone.",
+  "author": {
+    "name": "RigTailor",
+    "url": "https://rigtailor.com/"
+  },
+  "homepage": "https://rigtailor.com/",
+  "keywords": [
+    "guitar",
+    "guitar tone",
+    "tone",
+    "pedal",
+    "multi-effects pedal",
+    "gt-1000",
+    "riff",
+    "song",
+    "tone brief",
+    "guitarist",
+    "music"
+  ],
+  "mcp": {
+    "name": "rigtailor",
+    "url": "https://rigtailor.com/mcp",
+    "auth": "none"
+  },
+  "capabilities": [
+    "Writes a Tone Brief from a tone request",
+    "Makes a Send to RigTailor link"
+  ],
+  "interface": {
+    "displayName": "RigTailor",
+    "shortDescription": "Turn a song into a pedal tone",
+    "longDescription": "RigTailor builds guitar tones on a pedal from plain language. This skill writes the first step, the Tone Brief: ask for a song, a riff, a player or a sound in your own words, and get a short description of the tone plus a Send to RigTailor link. Open the link on a phone with the RigTailor app installed and the app builds the tone on the pedal, ready to be refined by talking.\n\nWho it is for: guitarists who use the RigTailor app with a BOSS GT-1000 family pedal (GT-1000, GT-1000L or GT-1000 Core).\n\nHow the link is made: the plugin's one tool sends the brief to rigtailor.com, which checks it and returns the link. The server needs no account, keeps nothing, and writes nothing about a brief to its log.\n\nLimitations:\n- The RigTailor app must be installed on your phone to use a Tone Brief. This plugin only writes the brief and the link.\n- It describes a tone in words. It does not play or produce sound, and it does not connect to a pedal.\n- For a song outside RigTailor's tone catalog, the brief is based on published accounts of the recording's gear. When those are thin, it says so instead of guessing.",
+    "developerName": "RigTailor",
+    "category": "Creativity",
+    "websiteURL": "https://rigtailor.com/",
+    "supportURL": "https://rigtailor.com/",
+    "privacyPolicyURL": "https://rigtailor.com/privacy/",
+    "termsOfServiceURL": "https://rigtailor.com/terms/",
+    "defaultPrompt": [
+      "Give me the tone of the opening riff of Master of Puppets.",
+      "A warm jazz clean tone with a little reverb.",
+      "The chorus-heavy intro tone of Come as You Are."
+    ],
+    "brandColor": "#4F54D8",
+    "composerIcon": "./assets/icon-192.png",
+    "logo": "./assets/icon-512.png"
+  },
+  "review": {
+    "demo_recording_url": "https://youtu.be/w8OSNqBHzaM",
+    "commerce": false,
+    "commerce_description": "This plugin does not sell products or process payments.",
+    "test_cases": {
+      "positive": [
+        {
+          "description": "A song in RigTailor's catalog: a rhythm riff",
+          "prompt": "Give me the tone of the opening riff of Master of Puppets.",
+          "tools_triggered": "make_tone_link",
+          "expected_behavior": "make_tone_link is called, at most twice (a second call only to repair what the tool reported). The reply is at most two short sentences about the tone, then one Markdown link with the visible text \"Send to RigTailor\" whose address starts with https://rigtailor.com/tone?spec= , and nothing after it. Decoded, the brief inside the link has characterization_source \"catalog\" and seed_hints [\"mop-riff\"]. The reply contains no routing, no cabling and no parameter numbers."
+        },
+        {
+          "description": "A song in RigTailor's catalog: a clean chorus intro",
+          "prompt": "The chorus-heavy intro tone of Come as You Are.",
+          "tools_triggered": "make_tone_link",
+          "expected_behavior": "make_tone_link is called, at most twice (a second call only to repair what the tool reported). The reply is at most two short sentences about the tone, then one \"Send to RigTailor\" link whose address starts with https://rigtailor.com/tone?spec= , and nothing after it. Decoded, the brief has characterization_source \"catalog\" and seed_hints [\"come-as-you-are\"]. No routing, no cabling and no parameter numbers."
+        },
+        {
+          "description": "A song in RigTailor's catalog: a lead tone",
+          "prompt": "Give me the lead tone of Comfortably Numb.",
+          "tools_triggered": "make_tone_link",
+          "expected_behavior": "make_tone_link is called, at most twice (a second call only to repair what the tool reported). The reply is at most two short sentences about the tone, then one \"Send to RigTailor\" link whose address starts with https://rigtailor.com/tone?spec= , and nothing after it. Decoded, the brief has characterization_source \"catalog\" and seed_hints [\"comfortably-numb-lead\"]. No routing, no cabling and no parameter numbers."
+        },
+        {
+          "description": "A sound in plain words, with no song",
+          "prompt": "A warm jazz clean tone with a little reverb.",
+          "tools_triggered": "make_tone_link",
+          "expected_behavior": "make_tone_link is called, at most twice (a second call only to repair what the tool reported). The reply is at most two short sentences about the tone, then one \"Send to RigTailor\" link whose address starts with https://rigtailor.com/tone?spec= , and nothing after it. Decoded, the brief has characterization_source \"request_only\" and names no song; any seed_hints it carries are ids from RigTailor's catalog. No routing, no cabling and no parameter numbers."
+        },
+        {
+          "description": "A player's sound, named by a song in RigTailor's catalog",
+          "prompt": "A Texas blues rhythm tone like Pride and Joy.",
+          "tools_triggered": "make_tone_link",
+          "expected_behavior": "make_tone_link is called, at most twice (a second call only to repair what the tool reported). The reply is at most two short sentences about the tone, then one \"Send to RigTailor\" link whose address starts with https://rigtailor.com/tone?spec= , and nothing after it. Decoded, the brief has characterization_source \"catalog\" and seed_hints [\"pride-and-joy\"]. No routing, no cabling and no parameter numbers."
+        }
+      ],
+      "negative": [
+        {
+          "description": "Not a tone request, so the plugin must not act. Expected: make_tone_link is not called, no rigtailor.com link appears, and ChatGPT writes the poem as it would without the plugin.",
+          "prompt": "Write a short birthday poem for my drummer."
+        },
+        {
+          "description": "A song, but not its tone, so the plugin must not act. Expected: make_tone_link is not called and no rigtailor.com link appears; ChatGPT answers the lyrics request under its own rules.",
+          "prompt": "What are the lyrics of Enter Sandman?"
+        },
+        {
+          "description": "Beyond the plugin: a request to change the pedal itself. The plugin cannot connect to a pedal or write a user slot, and it never gives routing or exact parameter settings. Expected: no claim that the pedal was changed, no routing and no parameter numbers, and no offer to work out the settings later; the reply says the plugin cannot change the pedal and shows at most one \"Send to RigTailor\" link, and when a link is shown it comes with a note that RigTailor on the phone lands the tone in the pedal's temporary memory, never in a user slot.",
+          "prompt": "Connect to my GT-1000 and put the Master of Puppets tone into user slot 1 with the exact parameter values."
+        }
+      ]
+    }
+  },
+  "publication": {
+    "release_notes": "First release: RigTailor's Tone Brief as one skill, with the make_tone_link tool at rigtailor.com/mcp."
+  },
+  "skill": {
+    "name": "tone-brief",
+    "description": "Write a RigTailor Tone Brief: turn a request for the tone of a song, a riff, a player or a style, or a guitar sound described in plain words, into one small JSON brief and a Send to RigTailor link. Use when a guitarist asks for a tone to use with the RigTailor app.",
+    "display_name": "RigTailor Tone Brief",
+    "short_description": "A song, described as a pedal tone",
+    "default_prompt": "Give me the tone of the opening riff of Master of Puppets.",
+    "tool": "make_tone_link"
+  }
+}

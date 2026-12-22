@@ -1,0 +1,32 @@
+{
+  "name": "rigtailor-local-test",
+  "interface": {
+    "displayName": "RigTailor (local test)"
+  },
+  "plugins": [
+    {
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity",
+      "name": "rigtailor",
+      "source": {
+        "source": "local",
+        "path": "./.codex/plugins/rigtailor"
+      }
+    },
+    {
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity",
+      "name": "rigtailor-portable",
+      "source": {
+        "source": "local",
+        "path": "./.codex/plugins/rigtailor-portable"
+      }
+    }
+  ]
+}

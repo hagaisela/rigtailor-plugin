@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "rigtailor": {
+      "type": "http",
+      "url": "https://rigtailor.com/mcp"
+    }
+  }
+}

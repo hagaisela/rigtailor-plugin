@@ -1,0 +1,12 @@
+RigTailor plugin — all rights reserved
+
+Copyright (c) 2026 RigTailor. All rights reserved.
+
+This plugin — its skill text, manifest, icons and documentation — is provided so that people can install and
+use it in Claude. Anthropic may reproduce and distribute it as part of the Claude directory under the
+Anthropic Software Directory Terms. Anyone who installs it may use it.
+
+Outside that, you may not copy, modify, publish, sublicense, sell or redistribute it, in whole or in part,
+without written permission from the publisher.
+
+THE PLUGIN IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

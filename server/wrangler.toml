@@ -1,0 +1,30 @@
+# RigTailor's Tone Brief MCP server — A WORKER at https://rigtailor.com/mcp.
+#
+# Why a Worker and not a page of the Pages project: an MCP endpoint is a program that answers protocol messages,
+# not a file. The zone's root record is the Pages project's proxied custom domain; a Worker route on it wins for
+# the two paths below and for nothing else — every page of the site is served exactly as before.
+#
+# Deploy:   wrangler deploy                                   (from this folder; never from an app worktree)
+# Secret:   wrangler secret put OPENAI_APPS_CHALLENGE         (only when OpenAI's portal shows a challenge token)
+# Local:    wrangler dev --port 8797 --ip 127.0.0.1   then  http://127.0.0.1:8797/mcp
+# Tests:    npm test   (the tool's logic and the protocol, in process)
+#
+# The ORIGIN is the plugin's contract with OpenAI: once a plugin with this server is published, the MCP server
+# origin (scheme, hostname, port) cannot change between versions — a different origin is a different plugin.
+
+name = "rigtailor-mcp"
+main = "src/index.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+routes = [
+  { pattern = "rigtailor.com/mcp", custom_domain = false },
+  { pattern = "rigtailor.com/.well-known/openai-apps-challenge", custom_domain = false },
+  # Where an MCP client would look for a sign-in page. This server has none: a plain 404, not the site's home page.
+  { pattern = "rigtailor.com/.well-known/oauth-*", custom_domain = false }
+]
+
+# Workers Logs: failed initializations and tool calls are counted here (one fixed word per outcome, never a
+# value from a brief).
+[observability]
+enabled = true

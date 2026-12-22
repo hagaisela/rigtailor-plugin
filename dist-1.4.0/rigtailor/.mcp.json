@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "rigtailor": {
+      "type": "http",
+      "url": "https://rigtailor.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
+    }
+  }
+}

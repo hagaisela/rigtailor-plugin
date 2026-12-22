@@ -1,0 +1,77 @@
+{
+  "_readme": "RigTailor's listing for the Gemini app's Connected Apps — the fields of Google Connected Console's Step 2, 'Enter the details of your connected app' (developers.google.com/connected-apps/gpc/perform-the-steps). Every public word here is a DRAFT until the owner says it. The words are the ChatGPT listing's (listing.json), which the owner ratified and which recorded runs showed ON CHATGPT: the description and the first two capabilities are copied VERBATIM, the three example prompts are the ratified starter prompts with the mention Google requires added, and ONE sentence is new — the third capability (Google asks for at least three). NOTHING HERE HAS RUN ON GEMINI: the Developer Mode test comes before any of it is typed into the console, and the catalog promise ('seeded from RigTailor's own recipe') is left out on purpose until a Gemini run shows it. check-gemini-listing.py checks each word against its derivation and each of Google's limits, with a control per limit.",
+
+  "connectedApp": {
+    "name": "RigTailor",
+    "connectionType": "MCP server",
+    "description": "Turn a guitar tone request into a RigTailor Tone Brief and a link that opens it in the RigTailor app on a phone.",
+    "icon": "./dist/rigtailor/assets/icon-512.png",
+    "capabilities": [
+      "Writes a Tone Brief from a tone request",
+      "Makes a Send to RigTailor link",
+      "Turns a song, a riff, a player or a sound in your own words into a Tone Brief"
+    ],
+    "examplePrompts": [
+      "@RigTailor give me the tone of the opening riff of Master of Puppets.",
+      "@RigTailor a warm jazz clean tone with a little reverb.",
+      "The chorus-heavy intro tone of Come as You Are on RigTailor."
+    ],
+    "termsOfServiceUrl": "https://rigtailor.com/terms/",
+    "policyUrl": "https://rigtailor.com/privacy/",
+    "websiteUrl": "https://rigtailor.com/"
+  },
+
+  "mcp": {
+    "endpointUrl": "https://rigtailor.com/mcp",
+    "requiresAuthorization": "No",
+    "domainVerificationFile": "https://rigtailor.com/.well-known/google-connected-apps",
+    "notes": "Google's console: 'Does your server require authorization? — No: Select this option if your MCP server is publicly accessible without authentication.' The server at this address is the one under OpenAI's review and must stay as it is until OpenAI answers."
+  },
+
+  "derivations": {
+    "connectedApp.name": { "verbatim": "interface.displayName" },
+    "connectedApp.description": { "verbatim": "description" },
+    "connectedApp.capabilities[0]": { "verbatim": "capabilities[0]" },
+    "connectedApp.capabilities[1]": { "verbatim": "capabilities[1]" },
+    "connectedApp.capabilities[2]": { "new": "the one new sentence — a task, as Google asks ('high-value tasks that your connected app can perform'); its phrases are the ratified long description's — 'a song, a riff, a player or a sound in your own words' — and the ratified description's 'into a RigTailor Tone Brief' (listing.json: interface.longDescription, description)" },
+    "connectedApp.examplePrompts[0]": { "mention_then": "interface.defaultPrompt[0]" },
+    "connectedApp.examplePrompts[1]": { "mention_then": "interface.defaultPrompt[1]" },
+    "connectedApp.examplePrompts[2]": { "prompt_with_suffix": ["interface.defaultPrompt[2]", " on RigTailor"] },
+    "connectedApp.termsOfServiceUrl": { "verbatim": "interface.termsOfServiceURL" },
+    "connectedApp.policyUrl": { "verbatim": "interface.privacyPolicyURL" },
+    "connectedApp.websiteUrl": { "verbatim": "interface.websiteURL" },
+    "mcp.endpointUrl": { "verbatim": "mcp.url" }
+  },
+
+  "notYetDecided": {
+    "category": null,
+    "categoryNote": "Choose NONE before Google says which category a music-gear tool belongs to. The list (developers.google.com/connected-apps/mcp/vertical-journeys) is streaming music, design/video/website creation, groceries, real estate, local bookings, events, productivity, sales CRM and small-business finance; a category can never be changed and may bring a schema the tool must match.",
+    "availability": null,
+    "availabilityNote": "Countries, languages and Google products — Step 7, later. Also the owner's later decision: whether a public listing may lead to an app that is still in closed beta.",
+    "publisher": null,
+    "publisherNote": "Whether the console's application asks for a company name is UNREAD (behind sign-in). The site names nobody; the publisher is 'an independent developer'."
+  },
+
+  "_state_261216": {
+    "at": "2026-12-16 23:21 IST",
+    "exists": "this file and check-gemini-listing.py, in a folder no other session was writing to (nothing changed there for 90 minutes before)",
+    "read": "Google's Connected Apps pages (platform home, prerequisites, the nine steps, the integration standards, the categories, Developer Mode) and the Help Center articles; the server by a read-only handshake (initialize and tools/list): it answers protocol 2025-11-25, GET 405, one read-only annotated tool, 293 characters of instructions",
+    "notRead": "the Connected Console and its application (behind Google sign-in); anything on Gemini",
+    "ownerChecks_inOrder": [
+      "Apply at https://connected.google.com/console/help/?apply with the Gmail that owns the Play developer account; say which appears: the console with 'Create app', an application form (its questions), or a refusal",
+      "Choose no category until Google has answered which one fits",
+      "Try the server in Gemini Apps Developer Mode (gemini.google.com/devmode → + Create new → https://rigtailor.com/mcp): paste the tool call, its result and the link's own address",
+      "The server stays as it is until OpenAI's review answers"
+    ],
+    "gapsAgainstGoogle": [
+      "the link is 967 characters; Google recommends short ones",
+      "the skill's rules (the song list, 'every link through the tool') are not in the server; this listing has no skill file",
+      "'always reply with the link it returns' is imperative wording, beside what Google's security guidance says to avoid",
+      "no category fits",
+      "https://rigtailor.com/.well-known/google-connected-apps answers the home page with 200 (read 23:15 IST) — the real file is added when the console asks",
+      "POLICY, read by 23:40 IST after these drafts were offered — the fit is UNCERTAIN: 'Connected Apps must only provide operations or capabilities that are supported for the platform vertical they register their connected app in' (connected-apps-policy), and no category covers musical gear ('Additional recommended journeys for additional categories will be coming soon'); and the quality page asks that a connected app 'gets better when the user signs in' (account linking 'live or on your very near-term roadmap') or 'empowers users to get live context and complete actions', and says it is not 'generic, signed-out information' — RigTailor has no account by design, and its action ends in a hand-off to its own app (which the design guidelines allow for hardware, on the user's click). The application is as much a question to Google as a request",
+      "READ by 00:08 IST (the rig's clock) from the server's source and the live privacy page, for the form's 'Alignment with the Connected Apps Platform policy' box: (a) the tool's reply tells the model how to answer — 'Send to RigTailor link (ready — reply with it as one Markdown link whose visible text is \"Send to RigTailor\")' and 'Repair the brief and call again' (server/src/brief.mjs, toolText) — while the policy says a connected app must not 'return system instructions through app responses. All instructions must be available during ingestion time': a one-line rewording of the first line into a description, to make AFTER OpenAI's answer; (b) the privacy page's plugin paragraph names 'ChatGPT or Codex' and not Gemini — a wording addition for the owner's word; it does carry 'Keeping and deleting', 'Your rights' and 'Contact', which the policy's 'user help documentation' asks for"
+    ],
+    "notDone": "nothing applied for, typed, submitted or published; the server and the app repository untouched"
+  }
+}

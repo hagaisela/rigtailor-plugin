@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy — RigTailor</title>
+<meta name="description" content="What RigTailor keeps on your phone, what leaves it, who receives it and how to have it deleted.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F6F7FB">
+<link rel="icon" href="../assets/icon/favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/icon/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../assets/icon/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="../assets/icon/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* RigTailor's own tokens, read from the app's theme: the ground it draws on, its ink, its
+   accent, and the one colour of its chain strip that stands for drive. Nothing else is used. */
+:root {
+  --ground: #F6F7FB;
+  --surface: #FFFFFF;
+  --ink: #191F2C;
+  --ink-2: #616879;
+  --rule: #E8EAF0;
+  --indigo: #4F54D8;
+  --drive: #D33E55;
+  --measure: 36em;
+  --page: 74rem;
+  --gutter: 20px;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../assets/fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--ground);
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+.masthead,
+.page,
+.footer {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand img { display: block; width: 28px; height: 28px; }
+
+.brand span,
+.display {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 800;
+}
+
+.brand span { font-size: 1.25rem; line-height: 1; letter-spacing: -0.01em; }
+
+.topnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  font-size: 0.9375rem;
+}
+
+.topnav a {
+  color: var(--ink-2);
+  text-decoration: none;
+  padding: 6px 0;
+}
+
+.topnav a:hover,
+.topnav a[aria-current="page"] {
+  color: var(--indigo);
+  font-weight: 600;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 4rem;
+  padding-top: 40px;
+  padding-bottom: 24px;
+}
+
+.head { grid-column: 1 / -1; }
+
+/* The one piece of decoration: a short run of the running stitch the app's icon is sewn with. */
+.stitch { display: block; width: 195px; height: 6px; margin-bottom: 22px; color: var(--drive); }
+.stitch svg { display: block; width: 195px; height: 6px; }
+
+h1 {
+  margin: 0;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 800;
+  font-size: clamp(2.75rem, 1.9rem + 4.2vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.dateline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-top: 16px;
+  font-size: 1rem;
+  color: var(--ink-2);
+}
+
+.intro {
+  margin: 28px 0 0;
+  max-width: var(--measure);
+  font-size: 1.1875rem;
+  line-height: 1.55;
+}
+
+.contents { margin-top: 40px; }
+
+.contents p {
+  margin: 0 0 8px;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.contents ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: 0.9375rem;
+}
+
+.contents a {
+  color: var(--indigo);
+  text-decoration: none;
+  padding: 4px 0;
+}
+
+.body { grid-column: 1 / -1; min-width: 0; }
+
+section {
+  padding-top: 44px;
+  border-top: 1px solid var(--rule);
+  margin-top: 44px;
+  scroll-margin-top: 16px;
+}
+
+h2 {
+  margin: 0;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.3rem + 1vw, 1.875rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h3 {
+  margin: 36px 0 0;
+  font-size: 1.125rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+p, ul, ol {
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.prose > p,
+.prose > ul,
+.prose > ol { max-width: var(--measure); }
+
+ul.keys { list-style: none; }
+
+ul.keys li {
+  position: relative;
+  padding-left: 22px;
+}
+
+ul.keys li + li { margin-top: 8px; }
+
+ul.keys li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.66em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--indigo);
+}
+
+a {
+  color: var(--indigo);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--indigo);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* The short version: what stays, then what leaves, each as its own list. */
+.ledger { margin-top: 28px; }
+
+.stays h3,
+.leaves h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.stays ul { margin-top: 14px; }
+
+.stays .note {
+  margin-top: 14px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.stays li + li { margin-top: 10px; }
+
+.leaves { margin-top: 32px; min-width: 0; }
+
+.sheet table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.sheet thead th {
+  padding: 0 20px 8px 0;
+  text-align: left;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  border-bottom: 2px solid var(--ink);
+}
+
+.sheet tbody th,
+.sheet tbody td {
+  padding: 16px 20px 16px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+
+.sheet tbody th { font-weight: 650; }
+
+.sheet tbody tr:last-child th,
+.sheet tbody tr:last-child td { border-bottom: 0; }
+
+/* From the width where the table is a table: the four things that stay sit two abreast. */
+@media (min-width: 641px) {
+  .stays ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 40px;
+  }
+
+  .stays li + li { margin-top: 0; }
+
+  .leaves tbody th { width: 20%; }
+  .leaves tbody td:nth-child(2) { width: 44%; }
+
+  .differ tbody th { width: 28%; }
+  .differ tbody td { width: 36%; }
+}
+
+.alone { color: var(--drive); font-weight: 650; }
+
+.after {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  max-width: var(--measure);
+}
+
+.sources {
+  margin-top: 24px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.sources ul { margin-top: 6px; }
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  padding-top: 24px;
+  padding-bottom: 48px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.footer p { margin: 0; }
+
+/* A phone: less air between sections, and each table becomes short entries, read top to bottom. */
+@media (max-width: 640px) {
+  section { padding-top: 34px; margin-top: 34px; }
+  h3 { margin-top: 28px; }
+
+  .sheet thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .sheet tr { display: block; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .sheet tbody tr:last-child { border-bottom: 0; padding-bottom: 0; }
+  .sheet tbody th,
+  .sheet tbody td { display: block; width: auto; padding: 0; border: 0; }
+  .sheet tbody td { margin-top: 6px; }
+  .sheet tbody td:nth-child(3) { margin-top: 8px; }
+
+  /* On a narrow screen the second table names the version each line is about. */
+  .sheet tbody td[data-label]::before { content: attr(data-label) ": "; font-weight: 650; }
+}
+
+/* A desk: the page's contents stand in a rail beside the text. */
+@media (min-width: 1000px) {
+  .page {
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    padding-top: 56px;
+  }
+
+  .head { grid-column: 2; grid-row: 1; }
+
+  .contents {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    position: sticky;
+    top: 24px;
+    margin-top: 44px;
+  }
+
+  .contents ol { flex-direction: column; gap: 0; }
+  .contents a { display: inline-block; padding: 5px 0; }
+
+  .body { grid-column: 2; grid-row: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@media print {
+  html { background: #FFFFFF; }
+  .stitch, .contents { display: none; }
+  .stitch + h1 { margin-top: 0; }
+  .page { display: block; padding-top: 0; }
+  section { break-inside: avoid-page; }
+  a { color: inherit; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <a class="brand" href="../">
+    <img src="../assets/icon/icon-192.png" alt="" width="28" height="28">
+    <span>RigTailor</span>
+  </a>
+  <nav class="topnav" aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../setup/">Setup</a>
+    <a href="../setup/#videos">Videos</a>
+    <a href="./" aria-current="page">Privacy</a>
+  </nav>
+</header>
+
+<main class="page">
+
+  <header class="head">
+    <div class="stitch" aria-hidden="true">
+      <svg>
+        <line x1="3" y1="3" x2="17" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <line x1="28" y1="3" x2="42" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <line x1="53" y1="3" x2="67" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <line x1="78" y1="3" x2="92" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <line x1="103" y1="3" x2="117" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <line x1="128" y1="3" x2="142" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <line x1="153" y1="3" x2="167" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <line x1="178" y1="3" x2="192" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1>Privacy policy</h1>
+    <div class="dateline">
+      <span>RigTailor for Android and iPhone</span>
+      <span>Last updated <time datetime="2026-12-11">11 December 2026</time></span>
+    </div>
+    <p class="intro">RigTailor is an app for guitarists: you describe a tone in plain words and it builds that tone on your pedal. It is published by an independent developer. In this policy “we” and “us” mean that developer, and “the app” means RigTailor in both of its versions, for Android and for iPhone.</p>
+    <p class="intro">This page explains what the app does with your data. It is written to be read. The short version takes a minute, and every statement in it is explained further down. The two versions are one app, so one policy covers both; where they differ, the page says so.</p>
+  </header>
+
+  <nav class="contents" aria-labelledby="contents-title">
+    <p id="contents-title">On this page</p>
+    <ol>
+      <li><a href="#short">The short version</a></li>
+      <li><a href="#platforms">Android and iPhone</a></li>
+      <li><a href="#stays">What stays on your phone</a></li>
+      <li><a href="#leaves">What leaves your phone</a></li>
+      <li><a href="#website">This website</a></li>
+      <li><a href="#permissions">Permissions</a></li>
+      <li><a href="#security">How your data is protected</a></li>
+      <li><a href="#keeping">Keeping and deleting</a></li>
+      <li><a href="#age">Age</a></li>
+      <li><a href="#rights">Your rights</a></li>
+      <li><a href="#changes">Changes to this policy</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
+
+  <div class="body">
+
+    <section id="short" class="short">
+      <h2>The short version</h2>
+      <p class="intro">Your tone requests, your tones and your settings stay on your phone. There is no account, no advertising and no tracking.</p>
+
+      <div class="ledger">
+        <div class="stays">
+          <h3>Stays on your phone</h3>
+          <ul class="keys">
+            <li>Every request you type or say, and every tone the app builds from it.</li>
+            <li>The tones you save, your rig settings and the text left in the request field.</li>
+            <li>The AI model you download for the app.</li>
+            <li>Your voice. The microphone listens only while you hold the talk button, and speech is turned into text on the phone.</li>
+          </ul>
+          <p class="note">On iPhone, the app does not yet save tones or settings and has no talk button. <a href="#platforms">Android and iPhone</a> lists what differs.</p>
+        </div>
+
+        <div class="leaves sheet">
+          <h3>Leaves your phone</h3>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Who receives it</th>
+                <th scope="col">What they get</th>
+                <th scope="col">When</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Google, on Android only</th>
+                <td>Diagnostics from the Google library behind the “System AI” engine: your phone’s model and Android version, the app’s version, identifiers, timings and error codes.</td>
+                <td><span class="alone">By itself</span>, not on anything you tap. This version has no switch for it.</td>
+              </tr>
+              <tr>
+                <th scope="row">Hugging Face</th>
+                <td>A request to download the AI model. Nothing of yours is in it.</td>
+                <td>Only when you tap Download.</td>
+              </tr>
+              <tr>
+                <th scope="row">Us, at rigtailor.com</th>
+                <td>A request for the app’s current list of models. Nothing of yours is in it.</td>
+                <td>Each time you open the model list.</td>
+              </tr>
+              <tr>
+                <th scope="row">Us, at rigtailor.com</th>
+                <td>A problem report: your note, the requests you typed and the tones built from them, and facts about your phone, the app, the engine and the pedal.</td>
+                <td>Only when you tap Send on a problem report.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="after">Everything else that leaves your phone, you send yourself, for example a Tone Brief pasted into a web AI or an email to us. <a href="#yourself">What you send yourself</a> explains each one.</p>
+    </section>
+
+    <section id="platforms" class="prose">
+      <h2>Android and iPhone</h2>
+      <p>The two versions are built from the same code, so most of this page is true for both. These are the differences in this version.</p>
+      <div class="sheet differ">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">What</th>
+              <th scope="col">Android</th>
+              <th scope="col">iPhone</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">The engine that answers first</th>
+              <td data-label="Android">Google’s Gemini Nano, through a Google library that also sends Google diagnostics.</td>
+              <td data-label="iPhone">The model built into iOS, on the phone. Nothing is sent.</td>
+            </tr>
+            <tr>
+              <th scope="row">Connecting to a pedal</th>
+              <td data-label="Android">Yes, by USB cable or by Bluetooth.</td>
+              <td data-label="iPhone">Not in this version.</td>
+            </tr>
+            <tr>
+              <th scope="row">The talk button</th>
+              <td data-label="Android">Yes. Speech is turned into text on the phone.</td>
+              <td data-label="iPhone">Not in this version.</td>
+            </tr>
+            <tr>
+              <th scope="row">Saved tones, the request draft and your settings</th>
+              <td data-label="Android">Kept on the phone.</td>
+              <td data-label="iPhone">Not in this version.</td>
+            </tr>
+            <tr>
+              <th scope="row">A Tone Brief from a web AI</th>
+              <td data-label="Android">Yes.</td>
+              <td data-label="iPhone">Not in this version.</td>
+            </tr>
+            <tr>
+              <th scope="row">Permissions the app asks you for</th>
+              <td data-label="Android">Nearby devices, for Bluetooth. Microphone.</td>
+              <td data-label="iPhone">None.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="stays" class="prose">
+      <h2>What stays on your phone</h2>
+
+      <h3>Your requests and tones</h3>
+      <p>What you type or say is answered by an AI engine that runs on the phone, and on Android the tone it produces is written to your pedal. Neither your words nor the tone are sent anywhere. Which engine answers depends on your phone; <a href="#platforms">Android and iPhone</a> lists them.</p>
+
+      <h3>What the app keeps</h3>
+      <p>On Android, in storage that only the app can read: the tones you save to the library, the text in the request field (kept as a draft), the pedal and wiring you chose, and the app’s settings. The Android app is excluded from the phone’s cloud backup, so none of this is copied to a Google account. On iPhone, the app keeps none of this in this version.</p>
+      <p>Both versions keep the AI model after you download it, in storage that only the app can read. On iPhone the model is kept out of the phone’s own backup; two small technical files about it (which model is installed, and the last list of models) are part of that backup, if you have one turned on. Uninstalling the app deletes all of it.</p>
+
+      <h3>Your voice</h3>
+      <p>The talk button is on Android only. The microphone is on only while you hold it. Your speech is turned into text by your phone’s own speech service, on the phone. RigTailor never saves a recording and never sends audio anywhere. If your phone has no on-device speech service, the talk button does not work; nothing is sent to an online service instead.</p>
+      <p>If the speech service lacks your language, the app can ask it to download its language file. That happens only when you tap the control that offers it, and the download belongs to the speech service, not to the app.</p>
+
+      <h3>Your pedal</h3>
+      <p>Only the Android app can connect to a pedal, by USB cable or by Bluetooth. It talks to the pedal over MIDI. It reads which pedal it is and sends tone settings to the pedal’s temporary memory. This is a direct connection between your phone and the pedal. Nothing in it uses the internet.</p>
+
+      <h3>Your clipboard</h3>
+      <p>On Android, each time you return to the app, it reads the first item on your clipboard to see whether it is a Tone Brief that can be pasted. Recent versions of Android show their own “pasted from clipboard” notice when this happens. If the text is not a Tone Brief, the app forgets it at once. If it is, the app holds it in memory until you paste it or the app is closed. It is never saved and never logged.</p>
+
+      <h3>What the app never asks for</h3>
+      <p>No account and no sign-in. No location, contacts, photos, camera or list of your apps. The app has no advertising, no analytics of its own and no crash reporter.</p>
+    </section>
+
+    <section id="leaves" class="prose">
+      <h2>What leaves your phone</h2>
+      <p>What leaves your phone goes to three places: Google, on Android only; Hugging Face; and rigtailor.com. Each request travels over an encrypted (HTTPS) connection.</p>
+
+      <h3 id="google">Google: diagnostics from ML Kit (Android only)</h3>
+      <p>This section is about the Android app. The iPhone app does not contain Google’s library. On Android phones that have Google’s AICore, the app asks Google’s ML Kit library to answer your tone requests, and the bar says “System AI”. Google says ML Kit does this work on the phone and “does not send that data and the resultant outputs to Google servers”. So your requests and the tones built from them do not go to Google.</p>
+      <p>The same library collects diagnostics about its own use and sends them to Google. Google’s list of what it collects:</p>
+      <ul>
+        <li>device information: the phone’s manufacturer, model, Android version and build, and which AI hardware it has;</li>
+        <li>the app’s package name and version;</li>
+        <li>identifiers: for these AI features Google’s page lists “user, device or other identifiers” and a per-installation identifier, which it says is not intended to identify you or your phone uniquely;</li>
+        <li>performance measurements, such as latency;</li>
+        <li>the settings the feature was called with, the sizes of the input and the output (the sizes, not the text), the version of the feature, the type of event and any error code;</li>
+        <li>the languages the feature was configured for.</li>
+      </ul>
+      <p>Google uses this data to measure performance, to debug, maintain and improve its APIs, and to detect misuse. Google says it is encrypted in transit and not passed on to third parties. Your words are not in it. The timings and the sizes are, and so is an identifier.</p>
+      <p>The ML Kit library is part of the app on every phone, and we do not control what it sends or when. Google’s own wording is that it “may contact Google servers from time to time” and sends “metrics about the performance and utilization of the APIs in your app to Google”. So assume it also sends them on a phone where “System AI” never answers. This version of RigTailor has no setting to switch it off.</p>
+      <p>The model that answers, Gemini Nano, is a Google model supplied by Android. Google updates it independently of RigTailor. The app uses it only where it is already on the phone and never asks for it to be downloaded.</p>
+      <div class="sources">
+        <p>Google’s own pages:</p>
+        <ul>
+          <li><a href="https://developers.google.com/ml-kit/terms">ML Kit Terms of Service</a></li>
+          <li><a href="https://developers.google.com/ml-kit/android-data-disclosure">What ML Kit collects for Google Play’s data disclosure</a></li>
+          <li><a href="https://developers.google.com/ml-kit/genai-terms">ML Kit GenAI API Additional Terms of Service</a></li>
+          <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <h3 id="apple">Apple: the model built into iOS (iPhone only)</h3>
+      <p>On an iPhone that has Apple Intelligence, the app asks for the model built into iOS to answer your tone requests, and the bar says “System AI”. Apple describes this model as an on-device model. The app asks for that model only, and never for one of Apple’s server-based models, so your requests and the tones built from them stay on the phone. The iPhone app sends Apple nothing about how you use it.</p>
+      <div class="sources">
+        <p><a href="https://developer.apple.com/documentation/foundationmodels/systemlanguagemodel">Apple’s description of the model (SystemLanguageModel)</a></p>
+      </div>
+
+      <h3 id="model">Hugging Face: the AI model</h3>
+      <p>The app can also answer with an open model called Qwen that runs on the phone. The model is not included in the app. You download it once, from the app’s model list, and it comes from Hugging Face. Hugging Face receives that request: your internet address, the app’s name and which file was asked for. Nothing else about you, and no account. The file is 1.3 to 5 GB, depending on your phone, and the app checks its fingerprint before using it. You can remove it from the model list.</p>
+      <div class="sources">
+        <p><a href="https://huggingface.co/privacy">Hugging Face’s privacy policy</a></p>
+      </div>
+
+      <h3 id="model-list">rigtailor.com: the list of models</h3>
+      <p>The list of models the app may offer is signed by us and kept on rigtailor.com. Each time you open the model list, the app fetches that list once. Our server receives the request, as it receives any visit to the website: your internet address and the app’s name. Nothing else about you. The list is accepted only if our signature is on it.</p>
+
+      <h3 id="reports">rigtailor.com: problem reports</h3>
+      <p>You can send a problem report from inside the app. The app shows you the whole report first. Nothing is sent unless you tap Send.</p>
+      <p>A report contains:</p>
+      <ul>
+        <li>your note, up to 1,000 characters;</li>
+        <li>for up to ten of your most recent requests, the request you typed (at most 2,000 characters each) and the tone the app built from it, with its settings;</li>
+        <li>the app’s own record of those requests: which engine answered, how long it took, which changes were applied, and whether the tone reached the pedal;</li>
+        <li>your phone’s model and system version, and the app’s version;</li>
+        <li>the pedal family you chose, how it is wired, what the pedal reported about itself (its model and firmware), and the state of the connection.</li>
+      </ul>
+      <p>A report never contains an identifier of your phone or of you, your saved tones, your contacts, your location, your clipboard or the model’s raw answer.</p>
+      <p>The report goes to rigtailor.com. A program on the website stores it and mails it to us at <a href="mailto:support@rigtailor.com">support@rigtailor.com</a>. The website is hosted, and the mail is forwarded, by Cloudflare, which handles reports on our behalf under its own privacy policy. The receiving server also sees the internet address a report came from. It uses the address only to limit how many reports one address can send in an hour, and does not store it with the report.</p>
+      <div class="sources">
+        <p><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a></p>
+      </div>
+
+      <h3 id="yourself">What you send yourself</h3>
+      <p><strong>A Tone Brief for a web AI.</strong> On Android, the app can write a Tone Brief for you: a text that you copy and paste into a web AI such as ChatGPT, Claude or Gemini. That service receives the brief and whatever you type there, under its own privacy policy. RigTailor sends nothing.</p>
+      <p><strong>The “Send to RigTailor” link.</strong> The web AI answers with a link that carries the tone description inside the link itself. On a phone with RigTailor installed, the link normally opens the app directly and nothing is loaded from the web. If it does not, the link opens a page on our website, which hands the link on to the app. That page sets no cookies and loads nothing from other websites. As with any web page, the server sees the request and its address, and the address includes the tone description: the song, the artist and the tone asked for. Nothing about you is in it.</p>
+      <p><strong>Report an answer.</strong> In the About sheet, Report an answer opens a message addressed to <a href="mailto:support@rigtailor.com">support@rigtailor.com</a> in your mail app. You see the message before it goes, and your mail app sends it under its own rules. Nothing is sent until you tap send there.</p>
+    </section>
+
+    <section id="website" class="prose">
+      <h2>This website</h2>
+      <p>rigtailor.com sets no cookies, uses no analytics and loads nothing from other websites, not even fonts. Like every website, its host sees which pages are requested, from which internet address and when. Our hosting provider, Cloudflare, keeps the standard logs a web server keeps, under its own privacy policy.</p>
+    </section>
+
+    <section id="permissions" class="prose">
+      <h2>Permissions</h2>
+      <p>These are the Android app’s permissions. The iPhone app asks for none in this version.</p>
+      <p><strong>Nearby devices.</strong> To talk to your pedal over Bluetooth MIDI. The app asks for this when it first opens. It never scans for Bluetooth devices and never asks for your location. It only looks at the devices you have already paired in Android’s settings, to find the pedal or its MIDI adapter by name.</p>
+      <p><strong>Microphone.</strong> For the talk button. The app asks the first time you press it, and listens only while you hold it.</p>
+      <p><strong>Internet.</strong> For what is listed under <a href="#leaves">What leaves your phone</a>.</p>
+      <p><strong>Network state.</strong> To know whether the phone is online. Google’s library adds this permission.</p>
+    </section>
+
+    <section id="security" class="prose">
+      <h2>How your data is protected</h2>
+      <p>On the phone, everything the app keeps is in storage that only the app can read. Whatever leaves the phone travels over an encrypted connection. The AI model is checked against its fingerprint before the app uses it, and the list of models is accepted only if our signature is on it. Problem reports are stored on the website’s hosting and reach us by mail. Nobody else is given access to either.</p>
+      <p><strong>The parties named on this page.</strong> They are the only ones that receive data through the app, and each is required to protect that data at least as this page describes. The company that hosts the website handles problem reports on our behalf, under a contract with us. Google and Hugging Face receive only the requests described above, and handle them under their own privacy policies, which are linked beside each one.</p>
+    </section>
+
+    <section id="keeping" class="prose">
+      <h2>Keeping and deleting</h2>
+      <p><strong>On your phone.</strong> On Android, the app keeps your tones and settings until it is uninstalled. On iPhone it keeps none in this version. In both, the downloaded AI model can be removed from the model list. The Android app has no button for deleting a single saved tone; uninstalling the app deletes them all.</p>
+      <p><strong>Withdrawing a permission.</strong> On Android, you can withdraw the Bluetooth or the microphone permission at any time in the phone’s settings. The app then goes on without what needed it.</p>
+      <p><strong>Problem reports.</strong> We keep a report for 90 days, to fix the problem it describes. Then we delete it: automatically from the website’s storage, and by hand from our mailbox.</p>
+      <p><strong>Asking sooner.</strong> To have a report deleted earlier, write to <a href="mailto:support@rigtailor.com">support@rigtailor.com</a> and tell us when you sent it (the date and the time) and what kind of problem it was. A report carries no identifier, so the time is how we find it.</p>
+      <p><strong>Messages you send us.</strong> We keep a message for as long as it takes to deal with it, and no longer than a year.</p>
+    </section>
+
+    <section id="age" class="prose">
+      <h2>Age</h2>
+      <p>RigTailor is for people aged 18 and over. On Android this is also a condition Google sets: it provides the AI behind the “System AI” engine only if the app is not directed at, and is not likely to be used by, anyone under 18.</p>
+    </section>
+
+    <section id="rights" class="prose">
+      <h2>Your rights</h2>
+      <p>Depending on where you live, you may have the right to ask what data we hold about you, to have it corrected or deleted, and to object to how it is used. We hold so little that a short email to <a href="mailto:support@rigtailor.com">support@rigtailor.com</a> is enough to ask. We answer within 30 days. You also have the right to complain to the data-protection authority of your country.</p>
+    </section>
+
+    <section id="changes" class="prose">
+      <h2>Changes to this policy</h2>
+      <p>When the app changes what it sends, this page changes with it. The date at the top is the date of the latest change.</p>
+    </section>
+
+    <section id="contact" class="prose">
+      <h2>Contact</h2>
+      <p>Questions about this policy, or about your data: write to <a href="mailto:support@rigtailor.com">support@rigtailor.com</a>.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <p>© 2026 RigTailor</p>
+  <p><a href="mailto:support@rigtailor.com">support@rigtailor.com</a></p>
+  <p><a href="../">Home</a></p>
+  <p><a href="../setup/">Install &amp; setup</a></p>
+</footer>
+
+</body>
+</html>

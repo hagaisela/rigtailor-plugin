@@ -1,0 +1,23 @@
+# TRIAL COPY of RigTailor's Tone Brief MCP server — a THIRD Worker, `rigtailor-mcp-trial`, reachable only at its own
+# workers.dev address: https://rigtailor-mcp-trial.hagai-sela.workers.dev/mcp
+#
+# Why it exists: to test, in Gemini Apps Developer Mode, what the reviewed server cannot try while OpenAI's review
+# runs — server instructions that carry the skill the ChatGPT package ships (src/skill-text.mjs, written by
+# build-skill-text.mjs from dist/rigtailor/skills/tone-brief/SKILL.md).
+#
+# The reviewed Worker `rigtailor-mcp` (../server, routes on rigtailor.com) is NOT touched by anything in this folder:
+# this file names another Worker and declares no route, so a deploy from here cannot reach rigtailor.com.
+#
+# Deploy:   wrangler deploy                                  (from THIS folder only; never from an app worktree)
+# Local:    wrangler dev --port 8799 --ip 127.0.0.1   then  http://127.0.0.1:8799/mcp
+# Tests:    npm test
+# Remove:   wrangler delete                                  (when the trial is over)
+
+name = "rigtailor-mcp-trial"
+main = "src/index.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Workers Logs: one fixed word per outcome, never a value from a brief.
+[observability]
+enabled = true
