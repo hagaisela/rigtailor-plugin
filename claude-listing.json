@@ -3,7 +3,7 @@
   "plugin": {
     "displayName": "RigTailor",
     "repository": "https://github.com/hagaisela/rigtailor-plugin",
-    "icon": "./assets/icon-512.png",
+    "icon": "./.claude-plugin/icon.png",
     "documentationUrl": "https://rigtailor.com/setup/",
     "supportUrl": "https://rigtailor.com/",
     "privacyPolicyUrl": "https://rigtailor.com/privacy/",

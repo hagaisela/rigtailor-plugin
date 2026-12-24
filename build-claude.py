@@ -231,8 +231,9 @@ def examine(files, ctx):
                     "decision, in claude-listing.json: plugin.license or plugin.licenseFile")
 
     dot_files = [name for name in files if name.startswith(".claude-plugin/")]
-    check(dot_files == [".claude-plugin/plugin.json"], "only the manifest sits inside .claude-plugin/",
-          ", ".join(dot_files))
+    check(sorted(dot_files) == [".claude-plugin/icon.png", ".claude-plugin/plugin.json"],
+          "only the manifest and the listing icon sit inside .claude-plugin/",
+          ", ".join(sorted(dot_files)))
     # The LICENSE file's presence is the license blocker's judgment (above); the set comparison ignores it,
     # so a missing license is named by the check written for it, never by this one.
     expected = {".claude-plugin/plugin.json", ".mcp.json", "README.md", skill_path, icon_path}
@@ -398,7 +399,7 @@ def selftest(ctx):
     mutations = [  # (what is broken, how, a part of the label of the check that must see it)
         ("README under 40 words", with_text("README.md", "# RigTailor\n\nShort.\n"), "at least 40 words"),
         ("no license anywhere", lambda f: {k: v for k, v in f.items() if k != "LICENSE"}, "BLOCKS:a license"),
-        ("a second file in .claude-plugin/", lambda f: dict(f, **{".claude-plugin/notes.txt": b"x"}), "only the manifest sits"),
+        ("a second file in .claude-plugin/", lambda f: dict(f, **{".claude-plugin/notes.txt": b"x"}), "only the manifest and the listing icon sit"),
         ("a Windows device name", lambda f: {("aux.md" if k == "README.md" else k): v for k, v in f.items()}, "valid on Windows and macOS"),
         ("a text file over 256 KiB", with_text("README.md", lambda t: t + "\n" + "word " * 60000), "under 256 KiB"),
         ("a truncated PNG", lambda f: dict(f, **{icon_path: f[icon_path][:-12]}), "only text, SVG, PNG"),
@@ -496,7 +497,7 @@ def main():
                                     "privacyPolicyUrl", "termsOfServiceUrl", "supportEmail"},
           "claude-listing.json: every setting the manifest and the README need")
     license_file = claude["plugin"].get("licenseFile")
-    check(claude["plugin"]["icon"] == "./assets/icon-512.png" and (license_file is None or isinstance(license_file, str)),
+    check(claude["plugin"]["icon"] == "./.claude-plugin/icon.png" and (license_file is None or isinstance(license_file, str)),
           "claude-listing.json: the icon and the license file as this build reads them")
 
     if args.selftest:
