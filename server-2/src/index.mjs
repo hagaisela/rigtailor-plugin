@@ -168,7 +168,9 @@ function createServer() {
       }),
       // It computes a link from the brief it is handed and changes nothing anywhere: read-only, not
       // destructive, and closed to the world (it fetches nothing).
-      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+      // The directory's listing reads annotations.title (Claude's portal suggests it by that path; the
+      // top-level title above is the model-facing field).
+      annotations: { title: "Make a Send to RigTailor link", readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     },
     async ({ brief }) => {
       const result = makeToneLink(brief, toolVocab);

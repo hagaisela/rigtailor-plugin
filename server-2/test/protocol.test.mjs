@@ -74,7 +74,7 @@ test("a client of the 2025 generation is served statelessly: initialize, a notif
   const [tool] = tools;
   assert.equal(tool.name, "make_tone_link");
   assert.equal(tool.title, "Make a Send to RigTailor link");
-  assert.deepEqual(tool.annotations, { readOnlyHint: true, destructiveHint: false, openWorldHint: false });
+  assert.deepEqual(tool.annotations, { title: "Make a Send to RigTailor link", readOnlyHint: true, destructiveHint: false, openWorldHint: false });
   assert.deepEqual(Object.keys(tool.inputSchema.properties), ["brief"]);
   assert.deepEqual(tool.inputSchema.required, ["brief"]);
   assert.deepEqual(Object.keys(tool.outputSchema.properties), ["url", "warnings", "kept_out", "link_characters"]);
