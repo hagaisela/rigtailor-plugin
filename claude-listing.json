@@ -1,6 +1,5 @@
 {
   "_readme": "RigTailor's settings for Claude's directory. Every public word here is a DRAFT until the owner says it. The plugin's name, version, description, author, home page, keywords, the server's address and the three example prompts are NOT in this file: they come from listing.json, so one change reaches both stores. `license` stays null until the owner decides; the build then writes the package but reports it as not ready to submit.",
-
   "plugin": {
     "displayName": "RigTailor",
     "repository": "https://github.com/hagaisela/rigtailor-plugin",
@@ -10,16 +9,20 @@
     "privacyPolicyUrl": "https://rigtailor.com/privacy/",
     "termsOfServiceUrl": "https://rigtailor.com/terms/",
     "supportEmail": "support@rigtailor.com",
-    "license": null
+    "license": null,
+    "licenseFile": "claude-drafts/LICENSE-all-rights-reserved.txt",
+    "mcpUrl": "https://rigtailor.com/mcp2"
   },
-
   "connector": {
     "name": "RigTailor",
     "slug": "rigtailor",
     "oneLiner": "Turn a song, a riff or a sound described in plain words into a RigTailor Tone Brief and a Send to RigTailor link.",
     "description": "RigTailor builds guitar tones on a pedal from plain language. This connector writes the first step, the Tone Brief: from a request for a song, a riff, a player or a sound, its one tool makes a Send to RigTailor link that carries the brief. Open the link on a phone with the RigTailor app installed and the app builds the tone on the pedal, ready to be refined by talking.\n\nIt is for guitarists who use the RigTailor app with a BOSS GT-1000 family pedal (GT-1000, GT-1000L or GT-1000 Core).\n\nThe connector has one tool, make_tone_link. It needs no account and no sign-in, stores nothing, and calls no other service. It describes a tone in words: it does not play or produce sound, and it does not connect to a pedal.",
     "supportContact": "support@rigtailor.com",
-    "company": { "name": "RigTailor", "website": "https://rigtailor.com/" },
+    "company": {
+      "name": "RigTailor",
+      "website": "https://rigtailor.com/"
+    },
     "useCases": [
       "A song in RigTailor's tone catalog: the reply is a link seeded from RigTailor's own recipe for that song.",
       "A sound in plain words, with no song: the reply is a link that carries the described tone.",

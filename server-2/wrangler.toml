@@ -1,0 +1,25 @@
+# RigTailor's Tone Brief MCP server, second generation (the 2.5 vocabulary and the toolside/cards law) —
+# the Worker `rigtailor-mcp-2` at https://rigtailor.com/mcp2.
+#
+# Why it exists: the Claude directory listing pairs with THIS server while the reviewed Worker `rigtailor-mcp`
+# (../server, rigtailor.com/mcp) stays exactly as OpenAI's review holds it. The behaviour is trial build 8's —
+# the build all eight bench cases proved on Claude (and the five positives on Gemini) — at production names:
+# the reviewed 293-character introduction alone as instructions; the rules IN THE TOOL (its descriptions and
+# its own reply); serverInfo "rigtailor" 1.4.0.
+#
+# The reviewed Worker is NOT touched by anything in this folder: its route (rigtailor.com/mcp) is not named here.
+#
+# Deploy:   source the env, then: CI=true "$WRANGLER_PATH" deploy     (from THIS folder only)
+# Local:    npx wrangler dev --port 8799 --ip 127.0.0.1   then  http://127.0.0.1:8799/mcp
+# Tests:    npm test && npm run typecheck
+# Read:     node verify-live.mjs
+
+name = "rigtailor-mcp-2"
+main = "src/index.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+route = "rigtailor.com/mcp2"
+
+# Workers Logs: one fixed word per outcome, never a value from a brief.
+[observability]
+enabled = true

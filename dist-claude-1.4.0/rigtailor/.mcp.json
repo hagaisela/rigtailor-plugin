@@ -2,7 +2,7 @@
   "mcpServers": {
     "rigtailor": {
       "type": "http",
-      "url": "https://rigtailor.com/mcp"
+      "url": "https://rigtailor.com/mcp2"
     }
   }
 }

@@ -165,7 +165,9 @@ def compose(ctx):
     }
     if settings.get("license"):
         manifest["license"] = settings["license"]
-    server = {"type": "http", "url": listing["mcp"]["url"]}
+    # The Claude package's server address: claude-listing.json plugin.mcpUrl when set (a server of its own),
+    # else the address both packages share (listing.json mcp.url).
+    server = {"type": "http", "url": settings.get("mcpUrl") or listing["mcp"]["url"]}
     values = {
         "DISPLAY_NAME": settings["displayName"],
         "SERVER_NAME": ctx["server_name"],
@@ -218,20 +220,28 @@ def examine(files, ctx):
             raise Breach(f"{name}: only text, SVG, PNG, JPEG, GIF, WebP and font files are accepted by the directory")
         check(len(data) < 5 * 1024 * 1024, f"{name}: under 5 MiB", f"{len(data)} bytes")
 
+    # The manifest is parsed here (before the exact-file-set check below) so that the license blocker — the
+    # directory's own requirement — is the check that names a missing license, not the set comparison.
+    manifest = load_json(".claude-plugin/plugin.json", files[".claude-plugin/plugin.json"])
+    check(isinstance(manifest, dict), "the manifest: a JSON object")
+    blocks(bool(manifest.get("license")) or "LICENSE" in files,
+           "a license: the field in the manifest or a LICENSE file in the folder",
+           "the manifest's field" if manifest.get("license") else "LICENSE file",
+           when_not="the directory blocks a submission without one (validation: License missing); it is the owner's "
+                    "decision, in claude-listing.json: plugin.license or plugin.licenseFile")
+
     dot_files = [name for name in files if name.startswith(".claude-plugin/")]
     check(dot_files == [".claude-plugin/plugin.json"], "only the manifest sits inside .claude-plugin/",
           ", ".join(dot_files))
+    # The LICENSE file's presence is the license blocker's judgment (above); the set comparison ignores it,
+    # so a missing license is named by the check written for it, never by this one.
     expected = {".claude-plugin/plugin.json", ".mcp.json", "README.md", skill_path, icon_path}
-    if settings.get("licenseFile"):
-        expected.add("LICENSE")
-    check(set(files) == expected,
+    check(set(files) - {"LICENSE"} == expected,
           "the plugin holds exactly: the manifest, the server file, the README, one skill, the icon"
           + (", the license" if settings.get("licenseFile") else "") + " — no script, hook, command or agent",
-          ", ".join(sorted(set(files) ^ expected)))
+          ", ".join(sorted((set(files) - {"LICENSE"}) ^ expected)))
 
     print("== The manifest")
-    manifest = load_json(".claude-plugin/plugin.json", files[".claude-plugin/plugin.json"])
-    check(isinstance(manifest, dict), "the manifest: a JSON object")
     check(set(manifest) <= ALLOWED_MANIFEST_KEYS, "the manifest: only fields Claude's reference names",
           ", ".join(sorted(set(manifest) - ALLOWED_MANIFEST_KEYS)))
     name = manifest.get("name")
@@ -266,11 +276,6 @@ def examine(files, ctx):
     check(urlsplit(manifest["repository"]).hostname == "github.com", "repository: a github.com address — the directory reads repositories on github.com",
           manifest["repository"])
     check(manifest["homepage"] == listing["homepage"], "homepage: the one both packages share")
-    blocks(bool(manifest.get("license")) or "LICENSE" in files,
-           "a license: the field in the manifest or a LICENSE file in the folder",
-           "the manifest's field" if manifest.get("license") else "LICENSE file",
-           when_not="the directory blocks a submission without one (validation: License missing); it is the owner's "
-                    "decision, in claude-listing.json: plugin.license or plugin.licenseFile")
     icon = manifest.get("icon", "")
     check(icon.startswith("./") and ".." not in icon.split("/") and icon[2:] in files,
           "icon: a ./-prefixed path to an image inside the plugin", icon)
@@ -288,7 +293,8 @@ def examine(files, ctx):
     check(entry.get("type") == "http", "the server's type: http — Streamable HTTP, the transport this server speaks",
           str(entry.get("type")))
     chatgpt.https_url("the server's address", entry.get("url", ""))
-    check(entry.get("url") == listing["mcp"]["url"], "the server's address: the one both packages share", entry.get("url", ""))
+    check(entry.get("url") == (settings.get("mcpUrl") or listing["mcp"]["url"]),
+          "the server's address: the Claude override when set, else the address both packages share", entry.get("url", ""))
 
     print("== The skill")
     skill = files[skill_path].decode("utf-8")
@@ -391,7 +397,7 @@ def selftest(ctx):
 
     mutations = [  # (what is broken, how, a part of the label of the check that must see it)
         ("README under 40 words", with_text("README.md", "# RigTailor\n\nShort.\n"), "at least 40 words"),
-        ("no license anywhere", lambda f: f, "BLOCKS:a license"),
+        ("no license anywhere", lambda f: {k: v for k, v in f.items() if k != "LICENSE"}, "BLOCKS:a license"),
         ("a second file in .claude-plugin/", lambda f: dict(f, **{".claude-plugin/notes.txt": b"x"}), "only the manifest sits"),
         ("a Windows device name", lambda f: {("aux.md" if k == "README.md" else k): v for k, v in f.items()}, "valid on Windows and macOS"),
         ("a text file over 256 KiB", with_text("README.md", lambda t: t + "\n" + "word " * 60000), "under 256 KiB"),
@@ -446,11 +452,11 @@ def selftest(ctx):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--repo", default="/home/hagai/projects/tonesmith")
+    parser.add_argument("--repo", default="/home/hagai/projects/rigtailor")
     parser.add_argument("--commit", default="HEAD")
     parser.add_argument("--site", default="/home/hagai/projects/rigtailor-site")
-    parser.add_argument("--out", default=str(HERE / "dist-claude"))
-    parser.add_argument("--chatgpt-dist", dest="chatgpt_dist", default=str(HERE / "dist"), help="the directory holding the ChatGPT package this package's skill is held against (its rigtailor/…/SKILL.md); default dist/")
+    parser.add_argument("--out", default=str(HERE / "dist-claude-1.4.0"))
+    parser.add_argument("--chatgpt-dist", dest="chatgpt_dist", default=str(HERE / "dist-1.4.0"), help="the directory holding the ChatGPT package this package's skill is held against (its rigtailor/…/SKILL.md); default dist/")
     parser.add_argument("--live", action="store_true", help="also hold the package against the deployed site and server")
     parser.add_argument("--no-validate", action="store_true", help="do not run `claude plugin validate`")
     parser.add_argument("--selftest", action="store_true", help="break a copy of the package and see every check fire")
