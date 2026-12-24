@@ -114,7 +114,7 @@ test("a brief carrying another version's echoes still gets its link, and the ans
   assert.notEqual(result.isError, true);
   assert.deepEqual(Object.keys(result.structuredContent), ["url", "warnings", "kept_out", "link_characters"]);
   assert.equal(result.structuredContent.warnings.length, 2);
-  assert.match(result.structuredContent.warnings[0], /^prompt_version: "1" is not "2.4"/);
+  assert.match(result.structuredContent.warnings[0], /^prompt_version: "1" is not "2.5"/);
   assert.match(result.structuredContent.warnings[1], /^catalog_version: "1" is not "2026-12-14"/);
   assert.match(result.content[0].text, /written by older instructions\. Repair the versions and call again:/);
   assert.ok(!result.content[0].text.includes("The app will not use these parts"));

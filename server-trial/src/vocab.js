@@ -2,11 +2,11 @@
 export default {
   "source": {
     "repository": "rigtailor (the app)",
-    "commit": "3ca763626ebd3c9f105aba1a396d9971fdb70d2f",
+    "commit": "61ed62b422480f35eae0deb2e4cab39369606cd3",
     "prompt_path": "app/src/main/assets/brief/generator-prompt.txt",
-    "prompt_sha256": "a858e706bb23f9627043a7de88fa28cbcd3e0400146e4a5098d3f7f99585223e"
+    "prompt_sha256": "832793efa4e98a36d2e3a0df2149b08c170bb9e424f406d90f7d52ce376a50e9"
   },
-  "prompt_version": "2.4",
+  "prompt_version": "2.5",
   "catalog_version": "2026-12-14",
   "sentinel": {
     "key": "rigtailor_brief",

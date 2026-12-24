@@ -8,7 +8,7 @@ import test from "node:test";
 
 import { SKILL_SHA256, SKILL_TEXT } from "../src/skill-text.mjs";
 
-const source = new URL("../../dist/rigtailor/skills/tone-brief/SKILL.md", import.meta.url);
+const source = new URL("../../dist-1.4.0/rigtailor/skills/tone-brief/SKILL.md", import.meta.url);
 
 test("the trial's skill text is the package's SKILL.md with its front matter removed, byte for byte", () => {
   const raw = readFileSync(source, "utf8");

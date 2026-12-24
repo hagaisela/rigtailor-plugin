@@ -21,9 +21,9 @@ HERE = Path(__file__).resolve().parent
 PROMPT_PATH = "app/src/main/assets/brief/generator-prompt.txt"
 RECIPE_DIR = "data/recipes"
 AIRD_TABLE = "specs/gt1000core/tables/PatchPreamp.json"
-TONE_MOVE = "core/src/commonMain/kotlin/tonesmith/core/nl/ToneMove.kt"
-IMPORTER = "core/src/commonMain/kotlin/tonesmith/core/brief/BriefImporter.kt"
-EXTRACTOR = "core/src/commonMain/kotlin/tonesmith/core/brief/BriefTextExtractor.kt"
+TONE_MOVE = "core/src/commonMain/kotlin/rigtailor/core/nl/ToneMove.kt"
+IMPORTER = "core/src/commonMain/kotlin/rigtailor/core/brief/BriefImporter.kt"
+EXTRACTOR = "core/src/commonMain/kotlin/rigtailor/core/brief/BriefTextExtractor.kt"
 ESCAPES = {"NOT_A_TONE_CHANGE", "CANNOT_EXPRESS"}
 
 
@@ -43,7 +43,7 @@ def git(repo, *args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--repo", default="/home/hagai/projects/tonesmith")
+    parser.add_argument("--repo", default="/home/hagai/projects/rigtailor")
     parser.add_argument("--commit", default="HEAD")
     parser.add_argument("--out", default=str(HERE / "server/src/vocab.js"))
     args = parser.parse_args()

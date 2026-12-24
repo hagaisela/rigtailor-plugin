@@ -68,9 +68,9 @@ console.log(`       (the tool's description: ${tool?.description?.length} charac
 if (TOOLSIDE_LIKE) {
   const field = tool?.inputSchema?.properties?.brief?.description ?? "";
   check("trial (toolside): the tool's description states the reply's shape", (tool?.description ?? "").includes("at most two sentences about the tone") && (tool?.description ?? "").includes("no settings, knob values, routing or parameter numbers"));
-  check("trial (build 7): the tool's description states what the link does — the pedal's temporary memory, never a user slot — within 1,024 characters", (tool?.description ?? "").endsWith("which puts the tone in the pedal's temporary memory, never in a user slot.") && (tool?.description ?? "").length <= 1024, `${tool?.description?.length} characters`);
+  check("trial: the tool's description states what the link does — the pedal's temporary memory, never a user slot — within 1,024 characters", (tool?.description ?? "").endsWith("which puts the tone in the pedal's temporary memory, never in a user slot.") && (tool?.description ?? "").length <= 1024, `${tool?.description?.length} characters`);
   check("trial (toolside): the brief's description names both versions and the Master of Puppets recipe, and no longer points at instructions",
-    field.includes(`"prompt_version": "${"2.4"}"`) && field.includes(`"catalog_version": "2026-12-14"`) && field.includes("mop-riff (Master of Puppets)") && !field.includes("as your instructions name them"), field.slice(0, 160));
+    field.includes(`"prompt_version": "${(await import(new URL("./src/vocab.js", import.meta.url).href)).default.prompt_version}"`) && field.includes(`"catalog_version": "2026-12-14"`) && field.includes("mop-riff (Master of Puppets)") && !field.includes("as your instructions name them"), field.slice(0, 160));
   if (BUILD.variant === "cards") {
     const { default: vocab } = await import(new URL("./src/vocab.js", import.meta.url).href);
     const missingMoves = vocab.moves.filter((move) => !field.includes(move));

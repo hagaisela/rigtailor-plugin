@@ -27,7 +27,7 @@ import { SKILL_TEXT } from "./skill-text.mjs";
 
 /** The build this is: one of the four below. The type is declared, so that a comparison against another build's name is not read as impossible. @type {"skill" | "compact" | "toolside" | "cards"} */
 export const TRIAL_VARIANT = "cards";
-export const TRIAL_BUILD = 7;
+export const TRIAL_BUILD = 8;
 export const TRIAL_VERSION = `1.0.0-trial.${TRIAL_BUILD}-${TRIAL_VARIANT}`;
 
 /** The catalog's song recipes, each with the id and the name the app gives it, read from the skill's own list. */

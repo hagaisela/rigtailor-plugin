@@ -4,10 +4,10 @@ import test from "node:test";
 import { describe, makeToneLink, toolText } from "../src/brief.mjs";
 import vocab from "../src/vocab.js";
 
-// The worked example of the app's own generator prompt (Tone Architect v2.4).
+// The worked example of the app's own generator prompt (Tone Architect v2.5).
 const base = () => ({
   rigtailor_brief: "1",
-  prompt_version: "2.4",
+  prompt_version: "2.5",
   catalog_version: "2026-12-14",
   intent: {
     song: "Since I've Been Loving You",
@@ -265,13 +265,13 @@ test("a version echo that differs from the package's, or is missing, is reported
   const stale = makeToneLink({ ...base(), prompt_version: "1", catalog_version: "1" }, vocab);
   assert.equal(stale.ok, true);
   assert.deepEqual(stale.older, [
-    'prompt_version: "1" is not "2.4", the version your instructions name — the app will show this brief as written against an older prompt; write "2.4"',
+    'prompt_version: "1" is not "2.5", the version your instructions name — the app will show this brief as written against an older prompt; write "2.5"',
     'catalog_version: "1" is not "2026-12-14", the version your instructions name — the app will show this brief as written against an older catalog; write "2026-12-14"',
   ]);
   assert.deepEqual(stale.warnings, stale.older);
   const missing = makeToneLink({ rigtailor_brief: "1", intent: { one_liner: "warm" }, characterization_source: "request_only" }, vocab);
   assert.deepEqual(missing.older, [
-    'prompt_version: absent — the app will show this brief as written against an older prompt; write "2.4", as your instructions name it',
+    'prompt_version: absent — the app will show this brief as written against an older prompt; write "2.5", as your instructions name it',
     'catalog_version: absent — the app will show this brief as written against an older catalog; write "2026-12-14", as your instructions name it',
   ]);
   // The link is still made, and echoes what was sent.
@@ -299,10 +299,10 @@ test("the tool's text keeps a dropped part and an older version apart", () => {
   const droppedBlock = both.slice(droppedAt, olderAt);
   assert.match(droppedBlock, /unknown recipe id "not-a-recipe"/);
   assert.ok(!droppedBlock.includes("prompt_version"));
-  assert.match(both.slice(olderAt), /prompt_version: "1" is not "2.4"/);
+  assert.match(both.slice(olderAt), /prompt_version: "1" is not "2.5"/);
   const onlyOlder = toolText(makeToneLink({ ...base(), prompt_version: "1" }, vocab));
   assert.ok(!onlyOlder.includes("The app will not use these parts"));
-  assert.match(onlyOlder, /written by older instructions\. Repair the versions and call again:\n- prompt_version: "1" is not "2.4"/);
+  assert.match(onlyOlder, /written by older instructions\. Repair the versions and call again:\n- prompt_version: "1" is not "2.5"/);
   assert.ok(!toolText(makeToneLink(base(), vocab)).includes("older instructions"));
 });
 
