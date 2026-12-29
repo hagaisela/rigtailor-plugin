@@ -341,6 +341,32 @@ Anthropic approves 1.4.1** — the trade the owner accepted. The first-generatio
 deleted with it; it is re-put on THIS Worker (`wrangler secret put OPENAI_APPS_CHALLENGE`) only if OpenAI's portal shows a
 token.
 
-**The readings** (quick task 261229-x1b, Task 2):
+**The readings** (quick task 261229-x1b, Task 2). Times are the rig's clock, +02:00 — two hours ahead of UTC, so the cut-over
+is 2026-12-29T22:00:58Z, the date this section carries.
 
-<!-- x1b-task-2-readings: the cut-over's facts are filled in here by the task that ran it -->
+- **Before — 2026-12-30T00:00:29+02:00.** `wrangler whoami` lists ONE account. `wrangler secret list --name rigtailor-mcp`
+  names ONE secret, `OPENAI_APPS_CHALLENGE`: the first-generation Worker carried the challenge token, and it went with the
+  Worker. An initialize POSTed to `https://rigtailor.com/mcp` answers serverInfo `rigtailor` **1.0.0** with the 293-character
+  introduction (gen-1); POSTed to `https://rigtailor.com/mcp2` it answers serverInfo `rigtailor` **1.4.0** (gen-2). Log:
+  `/tmp/rigtailor-cutover-before.log`.
+- **Delete — 00:00:53 → 00:00:58+02:00, 5 s.** `CI=true wrangler delete rigtailor-mcp` from this folder: the confirmation
+  printed its question and took the fallback "yes"; `Successfully deleted rigtailor-mcp`. No `--force` — the dependency
+  check stayed in force and nothing blocked.
+- **Deploy — 00:00:58 → 00:01:10+02:00, 12 s.** `CI=true wrangler deploy` from this folder: `Uploaded rigtailor-mcp-2`,
+  `Deployed rigtailor-mcp-2 triggers (3.40 sec)` — `rigtailor.com/mcp`, `rigtailor.com/.well-known/openai-apps-challenge`,
+  `rigtailor.com/.well-known/oauth-*`, and no other route. **Current Version ID: `2e5d7399-f664-4ca4-b42b-be022875c0a2`**;
+  `wrangler deployments list --name rigtailor-mcp-2` shows it at 100 %, created 2026-12-29T22:01:06Z. The deployed tree is
+  commit `89b4e82` — this folder had no uncommitted change when the deploy ran. Log: `/tmp/rigtailor-cutover-deploy.log`.
+- **The window.** `/mcp` was bound to no Worker from the delete's end (00:00:58) to the deploy's triggers (00:01:10):
+  **12 seconds**; 17 from the start of the delete.
+- **After — read twice** (`node verify-live.mjs` from this folder, 00:01:24 and 00:01:55+02:00, thirty seconds apart):
+  **16 hold, 0 fail** both times, every line HOLDS and the two readings identical — "names itself rigtailor, the version
+  this folder builds (1.4.1)"; the tool's description 1,024 characters, the brief field's 3,014; "the retired address no
+  longer answers as an MCP server". Log: `/tmp/rigtailor-cutover-after.log`.
+- **The retired address, raw.** An initialize POSTed to `https://rigtailor.com/mcp2` answers **405**, no content type, an
+  empty body — the Pages site's answer to a POST, no `serverInfo` anywhere. The Worker that served it serves `/mcp` now.
+- **The two .well-known paths.** `/.well-known/openai-apps-challenge` → **404** (no secret on `rigtailor-mcp-2` yet);
+  `/.well-known/oauth-authorization-server` → **404**. Neither is the home page.
+- **Gen-1's non-existence.** `wrangler deployments list --name rigtailor-mcp` answers `This Worker does not exist on your
+  account. [code: 10007]`.
+- **The token.** No token shape (`sk-`, `Bearer `, `CLOUDFLARE_API_TOKEN=`) in any of the three logs.
