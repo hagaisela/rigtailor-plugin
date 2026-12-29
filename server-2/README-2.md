@@ -333,12 +333,20 @@ The plugin has one server address again. The cut-over, in order:
    option (`src/index.mjs`) and the Cloudflare routes (`wrangler.toml`) moved together: the agents handler answers 404 to
    every path but its route option, so the one without the other would have served nothing at the live address. serverInfo
    reads `rigtailor` 1.4.1.
-3. **The packages are 1.4.1, both naming `https://rigtailor.com/mcp`.** The OpenAI zip (`../dist-1.4.1`) is built and read
-   live. **The Claude zip is NOT built yet:** `build-claude.py` stopped at its manifest check "author: an object with a name, in
-   one writing system" — the check's code (`one_writing_system`) passes LATIN letters alone, and `listing.json`'s `author.name`
-   is the name OpenAI verified, in Hebrew. The builder is read-only for the cut-over and the name is the owner's decision, so
-   the Claude package waits for the owner's word on the check; until then the live Claude connector, on the retired address,
-   has no 1.4.1 to be approved.
+3. **Both packages are 1.4.1, both naming `https://rigtailor.com/mcp`**, each read live by its builder against the new
+   server. The OpenAI zip, `../dist-1.4.1/rigtailor-plugin-1.4.1.zip` — sha256
+   `25c13d6aeaa61e68c29c40ce9bdd582067b0ff9dbcc3c64b67be4606542467f6`; 356 checks HOLDS; READY. The Claude zip,
+   `../dist-claude-1.4.1/rigtailor-plugin-1.4.1-claude.zip` — sha256
+   `40fef5fb879897841e80f6ed6481e4b8a3e7ee2d940b4c24a7c204c70828f7db`; 126 checks HOLDS; READY; `claude plugin validate
+   --strict` passed. Against the superseded builds: the OpenAI package differs in one file by one line (the version); the
+   Claude package in two files — `.claude-plugin/plugin.json` by two lines (the version, and the author's name: the name
+   OpenAI verified, set by the 261229-wfm task after the superseded build) and `.mcp.json` by one (the address) — and
+   nothing else; the skill is one hash, `a32b9426…`, in all three packages.
+   **The Claude build's first run stopped** at `build-claude.py`'s check "author: an object with a name, in one writing
+   system": its `one_writing_system` passed LATIN letters alone, and the verified name is in Hebrew. On the owner's word the
+   check was repaired to mean what it says — the script of every letter, at most one — and its selftest now reads 31 of 31
+   mutations seen (the Cyrillic homoglyph and a Hebrew-and-Latin mix among them) and 6 of 6 honest names pass, the Hebrew
+   name included.
 
 What this costs: **the live Claude connector, which points at the retired `/mcp2` address, breaks from the cut-over until
 Anthropic approves 1.4.1** — the trade the owner accepted. The first-generation Worker's `OPENAI_APPS_CHALLENGE` secret was

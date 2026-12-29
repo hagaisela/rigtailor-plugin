@@ -1,0 +1,30 @@
+{
+  "name": "rigtailor",
+  "displayName": "RigTailor",
+  "version": "1.4.1",
+  "description": "Turn a guitar tone request into a RigTailor Tone Brief and a link that opens it in the RigTailor app on a phone.",
+  "author": {
+    "name": "חגי סלע",
+    "url": "https://rigtailor.com/"
+  },
+  "homepage": "https://rigtailor.com/",
+  "repository": "https://github.com/hagaisela/rigtailor-plugin",
+  "keywords": [
+    "guitar",
+    "guitar tone",
+    "tone",
+    "pedal",
+    "multi-effects pedal",
+    "gt-1000",
+    "riff",
+    "song",
+    "tone brief",
+    "guitarist",
+    "music"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://rigtailor.com/setup/",
+  "supportUrl": "https://rigtailor.com/",
+  "privacyPolicyUrl": "https://rigtailor.com/privacy/",
+  "termsOfServiceUrl": "https://rigtailor.com/terms/"
+}

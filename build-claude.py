@@ -126,16 +126,21 @@ def words_outside_code(text):
 
 
 def one_writing_system(value):
+    """True when every LETTER in the value is written in one script — the first word of the letter's Unicode name
+    (LATIN, HEBREW, CYRILLIC, ...). Non-letters (spaces, hyphens, digits, punctuation) do not count. So a name wholly in
+    Hebrew passes, as a Latin one does; a Latin word with one Cyrillic look-alike letter does not (two scripts), nor does a
+    name that mixes Hebrew and Latin. Until 2026-12-29 this function passed Latin letters ALONE and refused every other
+    script — the check's label said one writing system, its code said Latin only, and the Hebrew name OpenAI verified
+    stopped the Claude build at it (quick task 261229-x1b)."""
+    scripts = set()
     for ch in value:
         if not ch.isalpha():
             continue
         try:
-            latin = unicodedata.name(ch).startswith("LATIN")
+            scripts.add(unicodedata.name(ch).split()[0])
         except ValueError:
-            latin = False
-        if not latin:
-            return False
-    return True
+            scripts.add("?")  # a letter with no Unicode name belongs to no script; kept apart, so it cannot pass with another
+    return len(scripts) <= 1
 
 
 def render_readme(template, values):
@@ -413,6 +418,7 @@ def selftest(ctx):
         ("a reserved word as a part of the name", lambda f: with_manifest(f, name="test-rigtailor"), "no reserved word as a part"),
         ("a name that passes as Anthropic's own", lambda f: with_manifest(f, name="mcp-for-claude"), "no reserved word as a part"),
         ("a look-alike letter in the author's name", lambda f: with_manifest(f, author={"name": "RigTailоr"}), "in one writing system"),
+        ("a name in two writing systems", lambda f: with_manifest(f, author={"name": "חגי Sela"}), "in one writing system"),
         ("the icon path climbing out", lambda f: with_manifest(f, icon="./../icon.png"), "a ./-prefixed path"),
         ("the server on http", with_text(".mcp.json", json.dumps({"mcpServers": {"rigtailor": {"type": "http", "url": "http://rigtailor.com/mcp"}}})), "an HTTPS address"),
         ("the server on the SSE transport", with_text(".mcp.json", json.dumps({"mcpServers": {"rigtailor": {"type": "sse", "url": "https://rigtailor.com/mcp"}}})), "the transport this server speaks"),
@@ -448,7 +454,16 @@ def selftest(ctx):
         print(f"{result:34s} {label}   — the check that must see it names: {wants}")
     seen = sum(1 for _, _, result in outcomes if result == "SEEN")
     print(f"SELFTEST {seen} of {len(outcomes)} mutations seen, each by the check that was written for it")
-    return 0 if seen == len(outcomes) else 1
+    # The honest cases, so a check STRICTER than its label is seen too: names that must PASS — Latin, and Hebrew, and each
+    # with a non-letter inside — read green here (2026-12-29: the author check refused the Hebrew name OpenAI verified).
+    honest = ["RigTailor", "Hagai Sela", "O'Brien-Smith", "חגי סלע", "חגי-סלע", "Hagai Sela 3rd"]
+    passed = 0
+    for name in honest:
+        ok = one_writing_system(name)
+        passed += ok
+        print(f"{'PASSES' if ok else 'REFUSED':34s} honest name {name!r}   — one writing system, as the label says")
+    print(f"SELFTEST {passed} of {len(honest)} honest names pass the author's check")
+    return 0 if seen == len(outcomes) and passed == len(honest) else 1
 
 
 def main():
