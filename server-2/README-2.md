@@ -3,6 +3,9 @@
 **Since 2026-12-29 this server also holds `https://rigtailor.com/mcp`** — the address the reviewed Worker held until that
 day. The two addresses the record below calls TRIAL and REVIEWED are now ONE address; see the last section.
 
+**Since 2026-12-30 the Worker answers at `https://rigtailor.com/mcp2` again — a second door to the same server, until
+Anthropic re-points the Claude directory listing to `/mcp`.** Same worker, same code, two door names; see the last section.
+
 **What it is.** The reviewed server (`../server`, the Worker `rigtailor-mcp` at `https://rigtailor.com/mcp`, under
 OpenAI's review) with ONE difference that matters: its server instructions also carry the skill the ChatGPT package ships —
 the song list, the "before you answer" rules and the app's own Tone Brief text, byte for byte. It exists to test that in
@@ -382,3 +385,31 @@ is 2026-12-29T22:00:58Z, the date this section carries.
 - **Gen-1's non-existence.** `wrangler deployments list --name rigtailor-mcp` answers `This Worker does not exist on your
   account. [code: 10007]`.
 - **The token.** No token shape (`sk-`, `Bearer `, `CLOUDFLARE_API_TOKEN=`) in any of the three logs.
+
+### The second door (2026-12-30)
+
+The live Claude directory listing still binds `https://rigtailor.com/mcp2`; the cut-over left that address to the Pages
+site, so the listing had healed nothing. On the owner's word `/mcp2` is a route of THIS Worker again — one worker, one
+codebase, two door names. **It is dropped when Anthropic re-points the listing to `/mcp`** (`mcp-review@anthropic.com` was
+asked; the owner's word, later).
+
+- **The code.** `src/index.mjs` keeps a handler per door name — the agents handler answers 404 to every path but its `route`
+  option — both behind the same `createServer`, and `fetch` sends a request by the path it arrived on. Every other path
+  still answers 404 in-process; live, no other path reaches this Worker. `wrangler.toml` carries the route with its reason.
+  A test row holds the two doors to the same bytes for `initialize` and `tools/list`, on rigtailor.com and on the loopback,
+  with `/mcp3` and `/mcp/` as controls; `npm test` reads 58 pass, 0 fail; the type check is clean. The reader
+  `verify-live.mjs` now checks that the second door answers what `/mcp` answers — the same server, the same instructions,
+  the same one tool — where it had checked that the retired address answered nothing.
+- **Deployed 2026-12-30T01:03:18 → 01:03:30+02:00, 12 s** (`CI=true wrangler deploy` from this folder; no delete, one route
+  added; `/mcp` was served throughout — its route was never unbound). `Deployed rigtailor-mcp-2 triggers`:
+  `rigtailor.com/mcp`, `rigtailor.com/mcp2`, `rigtailor.com/.well-known/openai-apps-challenge`,
+  `rigtailor.com/.well-known/oauth-*`. **Current Version ID: `b547c16c-6640-40a1-a921-9494d65e15fa`**, at 100 % (created
+  2026-12-29T23:03:25Z). The deployed tree is this commit's `src/`, `wrangler.toml` and `package.json`; this README alone was
+  written after the reading and is not bundled. Log: `/tmp/rigtailor-second-door-deploy.log`.
+- **Read twice** (`node verify-live.mjs`, 01:03:35 and 01:04:07+02:00, thirty seconds apart): **17 hold, 0 fail** both
+  times, the readings identical.
+- **Raw, both doors** (01:04:18+02:00): `initialize` → 200, `text/event-stream`, 500 bytes at `/mcp` and at `/mcp2`, **the
+  two bodies identical** (sha256 `bb41cc68…`), serverInfo `rigtailor` 1.4.1; `tools/list` → 200, 4,951 bytes at both,
+  **identical** (sha256 `9b2ffb58…`), the one tool `make_tone_link` with its title. The challenge path and the oauth path
+  still 404. A POST to `/mcp3` answers 405 — the Pages site's answer to a POST: no path but the two doors and the two
+  `.well-known` shapes reaches this Worker. Log: `/tmp/rigtailor-second-door-after.log`.

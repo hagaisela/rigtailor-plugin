@@ -1,5 +1,6 @@
 # RigTailor's Tone Brief MCP server, second generation (the 2.5 vocabulary and the toolside/cards law) —
-# the Worker `rigtailor-mcp-2`, serving https://rigtailor.com/mcp since 2026-12-29.
+# the Worker `rigtailor-mcp-2`, serving https://rigtailor.com/mcp since 2026-12-29 — and https://rigtailor.com/mcp2, the
+# second door, since 2026-12-30 (see the route's comment below).
 #
 # Its behaviour is trial build 8's — the build all eight bench cases proved on Claude (and the five positives on Gemini) —
 # at production names: the reviewed 293-character introduction alone as instructions; the rules IN THE TOOL (its
@@ -21,6 +22,10 @@ workers_dev = false
 
 routes = [
   { pattern = "rigtailor.com/mcp", custom_domain = false },
+  # The second door (2026-12-30): the live Claude directory listing still binds /mcp2, and heals the moment this Worker
+  # answers there. Both routes serve the IDENTICAL worker — src/index.mjs keeps a handler per door name. Drop this route
+  # when Anthropic re-points the listing to /mcp (mcp-review@anthropic.com was asked; the owner's word, later).
+  { pattern = "rigtailor.com/mcp2", custom_domain = false },
   { pattern = "rigtailor.com/.well-known/openai-apps-challenge", custom_domain = false },
   # Where an MCP client would look for a sign-in page. This server has none: a plain 404, not the site's home page.
   { pattern = "rigtailor.com/.well-known/oauth-*", custom_domain = false }

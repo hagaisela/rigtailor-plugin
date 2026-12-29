@@ -1,14 +1,16 @@
-// Reads the LIVE server-2 — the Worker rigtailor-mcp-2 at https://rigtailor.com/mcp since 2026-12-29 — against what it
-// must serve; the retired address against what it must no longer be; and the site. initialize and tools/list only —
-// never tools/call. Writes nothing.
+// Reads the LIVE server-2 — the Worker rigtailor-mcp-2 at https://rigtailor.com/mcp since 2026-12-29, and at its second door
+// https://rigtailor.com/mcp2 since 2026-12-30 — against what it must serve at both doors; and the site. initialize and
+// tools/list only — never tools/call. Writes nothing.
 //
-//   node verify-live.mjs                       (from this folder: the live server at /mcp, the retired /mcp2 and the site)
-//   node verify-live.mjs <server-2> <retired> <site home>   (other addresses)
+//   node verify-live.mjs                       (from this folder: the live server at /mcp, its second door /mcp2 and the site)
+//   node verify-live.mjs <server-2> <second door> <site home>   (other addresses)
 //
 // Read 2026-12-17 after the trial's first deploy (build 1, "skill"): 12 hold, 0 fail. It reads whichever build
 // src/variant.mjs names — run it from the folder whose build was deployed. Read a deploy again after a pause of about
 // thirty seconds: the first reading can straddle two versions.
-const [, , TRIAL = "https://rigtailor.com/mcp", OLD = "https://rigtailor.com/mcp2", HOME = "https://rigtailor.com/"] = process.argv;
+// From 2026-12-29 to 2026-12-30 the second address was the RETIRED one, and this reader checked that it answered no MCP
+// server; it is a door of this Worker again, and the reader checks that it answers exactly what /mcp answers.
+const [, , TRIAL = "https://rigtailor.com/mcp", SECOND = "https://rigtailor.com/mcp2", HOME = "https://rigtailor.com/"] = process.argv;
 // The Worker module itself, answered in process as the tests answer it: this build's variant, version and instructions.
 const { BUILD } = await import(new URL("./src/index.mjs", import.meta.url).href).then((m) => ({ BUILD: m.SERVER }));
 const { COMPACT_RULES } = await import(new URL("./src/variant.mjs", import.meta.url).href);
@@ -83,12 +85,14 @@ if (TOOLSIDE_LIKE) {
   }
 }
 
-// ---- the retired address and the site ----
-// The retired /mcp2 route has been bound to no Worker since 2026-12-29: the Pages site answers that address — its home
-// page or a method error, whatever the status — never an MCP server.
-const o = await rpc(OLD, initialize());
-check("the retired address no longer answers as an MCP server", !o.result?.serverInfo, `status ${o.status}, ${JSON.stringify(o.result?.serverInfo)}`);
-console.log(`       (the retired address answered ${o.status} as ${o.type})`);
+// ---- the second door and the site ----
+// /mcp2 is a second route to THIS Worker since 2026-12-30 (the live Claude directory listing binds it until Anthropic re-points
+// the listing to /mcp): it must answer exactly what /mcp answers — the same server, the same instructions, the same one tool.
+const s = await rpc(SECOND, initialize());
+check("the second door answers the same server — rigtailor, this folder's version, the same instructions", s.status === 200 && s.result?.serverInfo?.name === "rigtailor" && s.result?.serverInfo?.version === BUILD.version && s.result?.instructions === served, `status ${s.status}, ${JSON.stringify(s.result?.serverInfo)}`);
+const listed2 = await rpc(SECOND, { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} });
+check("the second door lists the same one tool, read-only", JSON.stringify(listed2.result?.tools) === JSON.stringify(listed.result?.tools), JSON.stringify(listed2.result?.tools?.map((x) => x.name)));
+console.log(`       (the second door answered ${s.status} as ${s.type})`);
 const home = await fetch(HOME, { headers: { "User-Agent": UA } }).catch((e) => ({ status: `error ${e.message}`, text: async () => "" }));
 const homeText = home.status === 200 ? await home.text() : "";
 check("site: the home page answers 200 with its own title", home.status === 200 && /<title[^>]*>RigTailor — tone in plain words<\/title>/i.test(homeText), `status ${home.status}`);

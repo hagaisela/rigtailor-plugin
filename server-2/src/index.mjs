@@ -7,7 +7,8 @@
 // serverInfo "rigtailor" 1.4.1; host guard rigtailor.com (and the loopback for a local run). Since 2026-12-29 this
 // Worker holds the route rigtailor.com/mcp and the two .well-known routes (wrangler.toml); ../server stays as history.
 //
-// RigTailor's Tone Brief MCP server — a Cloudflare Worker at https://rigtailor.com/mcp.
+// RigTailor's Tone Brief MCP server — a Cloudflare Worker at https://rigtailor.com/mcp (and, until Anthropic re-points the
+// Claude directory listing to /mcp, at https://rigtailor.com/mcp2 too — the same server behind a second door name).
 //
 // One tool, make_tone_link: it checks a Tone Brief against the app's own vocabularies and returns the ready
 // Send to RigTailor link. The server has no storage, no account and no other service behind it: a request's
@@ -30,8 +31,9 @@ import { makeToneLink, toolText } from "./brief.mjs";
 import { CATALOG_FOR_DESCRIPTION, SONGS, BUILD_VARIANT, SERVER_VERSION, serverInstructions } from "./variant.mjs";
 import vocab from "./vocab.js";
 
-// This Worker answers at rigtailor.com/mcp (and on the rig's loopback for a local run) since 2026-12-29. The
-// first-generation Worker that held the address was deleted that day; ../server stays as history.
+// This Worker answers at rigtailor.com/mcp (and on the rig's loopback for a local run) since 2026-12-29, and at
+// rigtailor.com/mcp2 — the second door — since 2026-12-30. The first-generation Worker that held /mcp was deleted on
+// 2026-12-29; ../server stays as history.
 const SERVER_HOST = "rigtailor.com";
 const CHALLENGE_PATH = "/.well-known/openai-apps-challenge";
 const OAUTH_DISCOVERY_PREFIX = "/.well-known/oauth-";
@@ -200,11 +202,14 @@ export const SERVER = { variant: BUILD_VARIANT, version: SERVER_VERSION, instruc
 /** Reporting only: an SDK error's message can echo what a client sent, so the log carries its class alone. @param {Error} error */
 const reportError = (error) => console.error(`rigtailor-mcp-2: ${error.name}`);
 
-const handler = createMcpHandler(createServer, {
+/**
+ * One server behind one door name. The agents handler answers 404 to every path but its `route` option, so each door this
+ * Worker keeps gets a handler of its own; the Cloudflare routes in wrangler.toml name the same paths — they move together.
+ * @param {string} route
+ */
+const handlerAt = (route) => createMcpHandler(createServer, {
   legacy: "stateless",
-  // This server's path under its own hostname: rigtailor.com/mcp (the Cloudflare routes in wrangler.toml name the same path —
-  // the handler answers 404 to every other path, so the two must move together).
-  route: "/mcp",
+  route,
   maxSubscriptions: 0,
   // TRIAL: the Worker's own hostname, and the loopback for a local run (wrangler dev). The reviewed server allows
   // rigtailor.com alone.
@@ -217,6 +222,13 @@ const handler = createMcpHandler(createServer, {
   onerror: reportError,
 });
 
+// Two door names, one server (2026-12-30). https://rigtailor.com/mcp is the address both packages name. https://rigtailor.com/mcp2
+// is the address the live Claude directory listing still binds: that listing heals the moment this Worker answers there. The
+// second route is dropped when Anthropic re-points the listing to /mcp (mcp-review@anthropic.com was asked; the owner's word,
+// later). Both doors serve the same createServer, so their answers are the same bytes; every other path still answers 404.
+const handler = handlerAt("/mcp");
+const handlerAtSecondDoor = handlerAt("/mcp2");
+
 export default {
   /**
    * @param {Request} request
@@ -225,7 +237,8 @@ export default {
    * @returns {Promise<Response>}
    */
   async fetch(request, env, ctx) {
-    if (new URL(request.url).pathname === CHALLENGE_PATH) {
+    const pathname = new URL(request.url).pathname;
+    if (pathname === CHALLENGE_PATH) {
       if (!env.OPENAI_APPS_CHALLENGE) return new Response("Not found", { status: 404 });
       // OpenAI's rule: "Return only the exact token — not JSON or a list of tokens."
       return new Response(env.OPENAI_APPS_CHALLENGE, {
@@ -234,7 +247,7 @@ export default {
     }
     // The addresses an MCP client reads to find a sign-in page. This server has no sign-in: a plain 404, where the
     // site would answer with its home page.
-    if (new URL(request.url).pathname.startsWith(OAUTH_DISCOVERY_PREFIX)) {
+    if (pathname.startsWith(OAUTH_DISCOVERY_PREFIX)) {
       return new Response("Not found", { status: 404 });
     }
     // A Tone Brief is a few KB. The handler's own body bound measured 4 MiB in practice (its option did not
@@ -244,6 +257,8 @@ export default {
       console.log("rigtailor-mcp-2: body refused");
       return new Response("Payload too large", { status: 413 });
     }
-    return handler(request, env, ctx);
+    // The door the request came in by: /mcp2 has a handler of its own; every other path — the two .well-known shapes
+    // above excepted — reaches the first handler, whose own route check answers 404 to anything but /mcp.
+    return (pathname === "/mcp2" ? handlerAtSecondDoor : handler)(request, env, ctx);
   },
 };

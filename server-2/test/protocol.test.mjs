@@ -253,6 +253,30 @@ test("a request addressed to the trial Worker's workers.dev address is refused, 
   assert.equal((await list("http://127.0.0.1:8799/mcp", "127.0.0.1:8799")).status, 200);
 });
 
+test("two door names, one server: /mcp2 answers what /mcp answers, byte for byte — the same serverInfo and the same one tool — on rigtailor.com and on the loopback; every other path still answers 404", async () => {
+  const post = (url, message, host = SERVER_HOST) => worker.fetch(new Request(url, {
+    method: "POST",
+    headers: { host, "content-type": "application/json", accept: "application/json, text/event-stream" },
+    body: JSON.stringify(message),
+  }), {}, ctx);
+  const door = (path) => `https://${SERVER_HOST}${path}`;
+  const initialize = { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "row", version: "0" } } };
+  const list = { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} };
+  for (const message of [initialize, list]) {
+    const first = await post(door("/mcp"), message), second = await post(door("/mcp2"), message);
+    assert.equal(first.status, 200, `/mcp answers ${message.method} with ${first.status}`);
+    assert.equal(second.status, 200, `/mcp2 answers ${message.method} with ${second.status}`);
+    assert.equal(await second.text(), await first.text(), `the two doors answer ${message.method} with different bytes`);
+  }
+  assert.deepEqual((await answer(await post(door("/mcp2"), initialize))).result.serverInfo, { name: "rigtailor", version: SERVER.version });
+  assert.deepEqual((await answer(await post(door("/mcp2"), list))).result.tools.map((t) => t.name), ["make_tone_link"]);
+  // The second door on the loopback too, for a local run.
+  assert.equal((await post("http://127.0.0.1:8799/mcp2", initialize, "127.0.0.1:8799")).status, 200);
+  // A control: the doors are exactly two. Any other path reaches the first handler, whose own route check answers 404.
+  assert.equal((await post(door("/mcp3"), initialize)).status, 404);
+  assert.equal((await post(door("/mcp/"), initialize)).status, 404);
+});
+
 test("TRIAL, toolside: through the Worker, a brief that skips the catalog's recipe is told it, and the repaired brief passes", { skip: !["toolside", "cards"].includes(SERVER.variant) && "this row is for the toolside build" }, async () => {
   const skipping = { rigtailor_brief: "1", prompt_version: vocab.prompt_version, catalog_version: vocab.catalog_version,
     intent: { song: "Master of Puppets", artist: "Metallica", part: "opening riff", one_liner: "Tight, scooped thrash rhythm" },
