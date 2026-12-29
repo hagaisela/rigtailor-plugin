@@ -1,10 +1,10 @@
 {
   "name": "rigtailor",
   "displayName": "RigTailor",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Turn a guitar tone request into a RigTailor Tone Brief and a link that opens it in the RigTailor app on a phone.",
   "author": {
-    "name": "RigTailor",
+    "name": "חגי סלע",
     "url": "https://rigtailor.com/"
   },
   "homepage": "https://rigtailor.com/",
