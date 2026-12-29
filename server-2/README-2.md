@@ -333,8 +333,12 @@ The plugin has one server address again. The cut-over, in order:
    option (`src/index.mjs`) and the Cloudflare routes (`wrangler.toml`) moved together: the agents handler answers 404 to
    every path but its route option, so the one without the other would have served nothing at the live address. serverInfo
    reads `rigtailor` 1.4.1.
-3. **Both packages are 1.4.1** — the OpenAI zip (`../dist-1.4.1`) and the Claude zip (`../dist-claude-1.4.1`), both naming
-   `https://rigtailor.com/mcp`.
+3. **The packages are 1.4.1, both naming `https://rigtailor.com/mcp`.** The OpenAI zip (`../dist-1.4.1`) is built and read
+   live. **The Claude zip is NOT built yet:** `build-claude.py` stopped at its manifest check "author: an object with a name, in
+   one writing system" — the check's code (`one_writing_system`) passes LATIN letters alone, and `listing.json`'s `author.name`
+   is the name OpenAI verified, in Hebrew. The builder is read-only for the cut-over and the name is the owner's decision, so
+   the Claude package waits for the owner's word on the check; until then the live Claude connector, on the retired address,
+   has no 1.4.1 to be approved.
 
 What this costs: **the live Claude connector, which points at the retired `/mcp2` address, breaks from the cut-over until
 Anthropic approves 1.4.1** — the trade the owner accepted. The first-generation Worker's `OPENAI_APPS_CHALLENGE` secret was

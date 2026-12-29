@@ -1,0 +1,6 @@
+interface:
+  display_name: "RigTailor Tone Brief"
+  short_description: "A song, described as a pedal tone"
+  icon_small: "./assets/icon-192.png"
+  icon_large: "./assets/icon-512.png"
+  default_prompt: "Give me the tone of the opening riff of Master of Puppets."
