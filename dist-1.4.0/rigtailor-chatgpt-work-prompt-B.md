@@ -23,7 +23,7 @@ Nothing else.
 ## The file
 
 - Path: `~/Downloads/rigtailor-plugin-1.4.0.zip`
-- SHA-256: `f973e6c34023ddc83051d197ed3c515eafa4beefefc1a9edb1723d86861fc955`
+- SHA-256: `2dfb860a9d56b2d51f698a84453716ff4bb256c9a8d3aa2fec37be559aea5a7f`
 - Check the hash before uploading. You may run exactly one command in the terminal, this one: `shasum -a 256 ~/Downloads/rigtailor-plugin-1.4.0.zip` — and no other command at any time. If the hash differs, stop.
 
 ## Before you touch anything — two readings, then wait for my yes

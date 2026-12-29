@@ -4,7 +4,7 @@
   "version": "1.4.0",
   "description": "Turn a guitar tone request into a RigTailor Tone Brief and a link that opens it in the RigTailor app on a phone.",
   "author": {
-    "name": "RigTailor",
+    "name": "חגי סלע",
     "url": "https://rigtailor.com/"
   },
   "homepage": "https://rigtailor.com/",
@@ -27,7 +27,7 @@
         "displayName": "RigTailor",
         "shortDescription": "Turn a song into a pedal tone",
         "longDescription": "RigTailor builds guitar tones on a pedal from plain language. This skill writes the first step, the Tone Brief: ask for a song, a riff, a player or a sound in your own words, and get a short description of the tone plus a Send to RigTailor link. Open the link on a phone with the RigTailor app installed and the app builds the tone on the pedal, ready to be refined by talking.\n\nWho it is for: guitarists who use the RigTailor app with a BOSS GT-1000 family pedal (GT-1000, GT-1000L or GT-1000 Core).\n\nHow the link is made: the plugin's one tool sends the brief to rigtailor.com, which checks it and returns the link. The server needs no account, keeps nothing, and writes nothing about a brief to its log.\n\nLimitations:\n- The RigTailor app must be installed on your phone to use a Tone Brief. This plugin only writes the brief and the link.\n- It describes a tone in words. It does not play or produce sound, and it does not connect to a pedal.\n- For a song outside RigTailor's tone catalog, the brief is based on published accounts of the recording's gear. When those are thin, it says so instead of guessing.",
-        "developerName": "RigTailor",
+        "developerName": "חגי סלע",
         "category": "Creativity",
         "websiteURL": "https://rigtailor.com/",
         "supportURL": "https://rigtailor.com/",
