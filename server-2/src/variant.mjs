@@ -28,7 +28,7 @@ import { SKILL_TEXT } from "./skill-text.mjs";
 /** The build this is: one of the four below. The type is declared, so that a comparison against another build's name is not read as impossible. @type {"skill" | "compact" | "toolside" | "cards"} */
 export const BUILD_VARIANT = "cards";
 export const BUILD_NUMBER = 8;
-export const SERVER_VERSION = "1.4.0";
+export const SERVER_VERSION = "1.4.1";
 
 /** The catalog's song recipes, each with the id and the name the app gives it, read from the skill's own list. */
 export const SONG_RECIPES = [...SKILL_TEXT.matchAll(/^\s*- ([a-z0-9-]+) — (.+?)\s*$/gm)].map(([, id, name]) => ({ id, name }));

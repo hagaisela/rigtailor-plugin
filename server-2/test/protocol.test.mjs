@@ -13,7 +13,7 @@ import vocab from "../src/vocab.js";
 // TRIAL: every request is addressed to the trial Worker's own address. The reviewed server's tests address
 // rigtailor.com; a request so addressed is REFUSED here, and a row below says so.
 const SERVER_HOST = "rigtailor.com";
-const URL_ = `https://${SERVER_HOST}/mcp2`;
+const URL_ = `https://${SERVER_HOST}/mcp`;
 const ctx = { waitUntil() {}, passThroughOnException() {} };
 const JSON_HEADERS = { host: SERVER_HOST, "content-type": "application/json", accept: "application/json, text/event-stream" };
 
@@ -248,9 +248,9 @@ test("a request addressed to the trial Worker's workers.dev address is refused, 
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
   }), {}, ctx);
   // The trial Worker's address: not this Worker's.
-  assert.equal((await list("https://rigtailor-mcp-trial.hagai-sela.workers.dev/mcp2", "rigtailor-mcp-trial.hagai-sela.workers.dev")).status, 403);
+  assert.equal((await list("https://rigtailor-mcp-trial.hagai-sela.workers.dev/mcp", "rigtailor-mcp-trial.hagai-sela.workers.dev")).status, 403);
   // The address a local run has (wrangler dev on the rig).
-  assert.equal((await list("http://127.0.0.1:8799/mcp2", "127.0.0.1:8799")).status, 200);
+  assert.equal((await list("http://127.0.0.1:8799/mcp", "127.0.0.1:8799")).status, 200);
 });
 
 test("TRIAL, toolside: through the Worker, a brief that skips the catalog's recipe is told it, and the repaired brief passes", { skip: !["toolside", "cards"].includes(SERVER.variant) && "this row is for the toolside build" }, async () => {

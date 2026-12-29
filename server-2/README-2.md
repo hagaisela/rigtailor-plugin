@@ -1,5 +1,8 @@
 # server-trial — a TRIAL copy of the Tone Brief MCP server
 
+**Since 2026-12-29 this server also holds `https://rigtailor.com/mcp`** — the address the reviewed Worker held until that
+day. The two addresses the record below calls TRIAL and REVIEWED are now ONE address; see the last section.
+
 **What it is.** The reviewed server (`../server`, the Worker `rigtailor-mcp` at `https://rigtailor.com/mcp`, under
 OpenAI's review) with ONE difference that matters: its server instructions also carry the skill the ChatGPT package ships —
 the song list, the "before you answer" rules and the app's own Tone Brief text, byte for byte. It exists to test that in
@@ -319,3 +322,25 @@ the link opens in the app on the owner's phone. **The reviewed server is untouch
 After the port: a Rescan in OpenAI's portal, and the eight cases run once on ChatGPT to see that nothing there has
 regressed. **The trial Worker stays up until then** (it is the reference the port is read from); `wrangler delete` from
 this folder removes it.
+
+## One server address (2026-12-29)
+
+The plugin has one server address again. The cut-over, in order:
+
+1. **The first-generation Worker `rigtailor-mcp` was deleted.** A Cloudflare route binds one Worker, so the reviewed Worker
+   had to go before this one could take its address. `../server` stays as history.
+2. **This Worker, `rigtailor-mcp-2`, was deployed at `https://rigtailor.com/mcp`.** It keeps its name. Its handler's `route`
+   option (`src/index.mjs`) and the Cloudflare routes (`wrangler.toml`) moved together: the agents handler answers 404 to
+   every path but its route option, so the one without the other would have served nothing at the live address. serverInfo
+   reads `rigtailor` 1.4.1.
+3. **Both packages are 1.4.1** — the OpenAI zip (`../dist-1.4.1`) and the Claude zip (`../dist-claude-1.4.1`), both naming
+   `https://rigtailor.com/mcp`.
+
+What this costs: **the live Claude connector, which points at the retired `/mcp2` address, breaks from the cut-over until
+Anthropic approves 1.4.1** — the trade the owner accepted. The first-generation Worker's `OPENAI_APPS_CHALLENGE` secret was
+deleted with it; it is re-put on THIS Worker (`wrangler secret put OPENAI_APPS_CHALLENGE`) only if OpenAI's portal shows a
+token.
+
+**The readings** (quick task 261229-x1b, Task 2):
+
+<!-- x1b-task-2-readings: the cut-over's facts are filled in here by the task that ran it -->

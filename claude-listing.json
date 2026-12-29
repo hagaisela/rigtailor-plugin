@@ -11,7 +11,7 @@
     "supportEmail": "support@rigtailor.com",
     "license": null,
     "licenseFile": "claude-drafts/LICENSE-all-rights-reserved.txt",
-    "mcpUrl": "https://rigtailor.com/mcp2"
+    "mcpUrl": "https://rigtailor.com/mcp"
   },
   "connector": {
     "name": "RigTailor",

@@ -11,7 +11,7 @@ const skip = SERVER.variant !== "cards" && "this row is for the cards build";
 
 /** The `brief` parameter's description as the Worker serves it in its tool list. */
 async function servedBriefDescription() {
-  const response = await worker.fetch(new Request("https://rigtailor.com/mcp2", {
+  const response = await worker.fetch(new Request("https://rigtailor.com/mcp", {
     method: "POST",
     headers: { host: "rigtailor.com", "content-type": "application/json", accept: "application/json, text/event-stream" },
     body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} }),

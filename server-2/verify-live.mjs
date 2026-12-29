@@ -1,12 +1,14 @@
-// Reads the LIVE server-2 against what it must serve, and the reviewed server against what it must still be.
-// initialize and tools/list only — never tools/call. Writes nothing.
+// Reads the LIVE server-2 — the Worker rigtailor-mcp-2 at https://rigtailor.com/mcp since 2026-12-29 — against what it
+// must serve; the retired address against what it must no longer be; and the site. initialize and tools/list only —
+// never tools/call. Writes nothing.
 //
-//   node verify-live.mjs                       (from this folder: the trial, the reviewed server and the site)
-//   node verify-live.mjs <trial> <reviewed> <site home>   (other addresses)
+//   node verify-live.mjs                       (from this folder: the live server at /mcp, the retired /mcp2 and the site)
+//   node verify-live.mjs <server-2> <retired> <site home>   (other addresses)
 //
-// Read 2026-12-17 after the first deploy (build 1, "skill"): 12 hold, 0 fail. It reads whichever build src/variant.mjs
-// names — run it from the folder whose build was deployed.
-const [, , TRIAL = "https://rigtailor.com/mcp2", REVIEWED = "https://rigtailor.com/mcp", HOME = "https://rigtailor.com/"] = process.argv;
+// Read 2026-12-17 after the trial's first deploy (build 1, "skill"): 12 hold, 0 fail. It reads whichever build
+// src/variant.mjs names — run it from the folder whose build was deployed. Read a deploy again after a pause of about
+// thirty seconds: the first reading can straddle two versions.
+const [, , TRIAL = "https://rigtailor.com/mcp", OLD = "https://rigtailor.com/mcp2", HOME = "https://rigtailor.com/"] = process.argv;
 // The Worker module itself, answered in process as the tests answer it: this build's variant, version and instructions.
 const { BUILD } = await import(new URL("./src/index.mjs", import.meta.url).href).then((m) => ({ BUILD: m.SERVER }));
 const { COMPACT_RULES } = await import(new URL("./src/variant.mjs", import.meta.url).href);
@@ -81,9 +83,12 @@ if (TOOLSIDE_LIKE) {
   }
 }
 
-// ---- the reviewed server and the site: as before ----
-const r = await rpc(REVIEWED, initialize());
-check("reviewed: still rigtailor 1.0.0 with its 293-character instructions", r.status === 200 && r.result?.serverInfo?.name === "rigtailor" && r.result?.serverInfo?.version === "1.0.0" && r.result?.instructions?.length === INTRO_LENGTH, `status ${r.status}, ${JSON.stringify(r.result?.serverInfo)}, ${r.result?.instructions?.length} characters`);
+// ---- the retired address and the site ----
+// The retired /mcp2 route has been bound to no Worker since 2026-12-29: the Pages site answers that address — its home
+// page or a method error, whatever the status — never an MCP server.
+const o = await rpc(OLD, initialize());
+check("the retired address no longer answers as an MCP server", !o.result?.serverInfo, `status ${o.status}, ${JSON.stringify(o.result?.serverInfo)}`);
+console.log(`       (the retired address answered ${o.status} as ${o.type})`);
 const home = await fetch(HOME, { headers: { "User-Agent": UA } }).catch((e) => ({ status: `error ${e.message}`, text: async () => "" }));
 const homeText = home.status === 200 ? await home.text() : "";
 check("site: the home page answers 200 with its own title", home.status === 200 && /<title[^>]*>RigTailor — tone in plain words<\/title>/i.test(homeText), `status ${home.status}`);

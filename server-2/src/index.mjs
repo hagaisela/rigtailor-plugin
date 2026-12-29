@@ -1,13 +1,13 @@
-// RigTailor's Tone Brief MCP server, SECOND GENERATION — the Worker `rigtailor-mcp-2` at https://rigtailor.com/mcp2.
+// RigTailor's Tone Brief MCP server, SECOND GENERATION — the Worker `rigtailor-mcp-2` at https://rigtailor.com/mcp.
 // Its behaviour is trial build 8's ("cards", the build all eight bench cases proved on Claude Sonnet 5.6 and whose
-// five positives Gemini held) at production names. It differs from the reviewed server (../server/src/index.mjs, the
-// Worker `rigtailor-mcp` at https://rigtailor.com/mcp) in the things a comment marks TRIAL below — those comments
-// record the lineage; the facts of THIS server are: the reviewed 293-character introduction alone as instructions;
-// the rules IN THE TOOL (its descriptions and its own reply); the 2.5 vocabulary; serverInfo "rigtailor" 1.4.0;
-// host guard rigtailor.com (and the loopback for a local run). Nothing here deploys to, or changes, the reviewed
-// Worker or its route rigtailor.com/mcp.
+// five positives Gemini held) at production names. It differs from the first-generation server (../server/src/index.mjs,
+// the Worker `rigtailor-mcp`, which held rigtailor.com/mcp until it was deleted on 2026-12-29) in the things a comment
+// marks TRIAL below — those comments record the lineage; the facts of THIS server are: the reviewed 293-character
+// introduction alone as instructions; the rules IN THE TOOL (its descriptions and its own reply); the 2.5 vocabulary;
+// serverInfo "rigtailor" 1.4.1; host guard rigtailor.com (and the loopback for a local run). Since 2026-12-29 this
+// Worker holds the route rigtailor.com/mcp and the two .well-known routes (wrangler.toml); ../server stays as history.
 //
-// RigTailor's Tone Brief MCP server — a Cloudflare Worker at https://rigtailor.com/mcp2.
+// RigTailor's Tone Brief MCP server — a Cloudflare Worker at https://rigtailor.com/mcp.
 //
 // One tool, make_tone_link: it checks a Tone Brief against the app's own vocabularies and returns the ready
 // Send to RigTailor link. The server has no storage, no account and no other service behind it: a request's
@@ -30,8 +30,8 @@ import { makeToneLink, toolText } from "./brief.mjs";
 import { CATALOG_FOR_DESCRIPTION, SONGS, BUILD_VARIANT, SERVER_VERSION, serverInstructions } from "./variant.mjs";
 import vocab from "./vocab.js";
 
-// This Worker answers at rigtailor.com/mcp2 (and on the rig's loopback for a local run). The reviewed server's
-// route rigtailor.com/mcp is a different Worker's and is not touched by this folder.
+// This Worker answers at rigtailor.com/mcp (and on the rig's loopback for a local run) since 2026-12-29. The
+// first-generation Worker that held the address was deleted that day; ../server stays as history.
 const SERVER_HOST = "rigtailor.com";
 const CHALLENGE_PATH = "/.well-known/openai-apps-challenge";
 const OAUTH_DISCOVERY_PREFIX = "/.well-known/oauth-";
@@ -202,8 +202,9 @@ const reportError = (error) => console.error(`rigtailor-mcp-2: ${error.name}`);
 
 const handler = createMcpHandler(createServer, {
   legacy: "stateless",
-  // This server's path under its own hostname: rigtailor.com/mcp2 (the reviewed Worker keeps rigtailor.com/mcp).
-  route: "/mcp2",
+  // This server's path under its own hostname: rigtailor.com/mcp (the Cloudflare routes in wrangler.toml name the same path —
+  // the handler answers 404 to every other path, so the two must move together).
+  route: "/mcp",
   maxSubscriptions: 0,
   // TRIAL: the Worker's own hostname, and the loopback for a local run (wrangler dev). The reviewed server allows
   // rigtailor.com alone.

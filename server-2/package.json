@@ -1,8 +1,8 @@
 {
   "name": "rigtailor-mcp-2",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
-  "description": "RigTailor's Tone Brief MCP server, second generation (2.5 vocabulary, toolside/cards law) at rigtailor.com/mcp2. The reviewed Worker rigtailor-mcp (rigtailor.com/mcp) is not touched by this folder.",
+  "description": "RigTailor's Tone Brief MCP server, second generation (2.5 vocabulary, toolside/cards law) at rigtailor.com/mcp since 2026-12-29. The first-generation Worker rigtailor-mcp that held that address was deleted that day; ../server stays as history.",
   "type": "module",
   "scripts": {
     "build:text": "node build-skill-text.mjs",
